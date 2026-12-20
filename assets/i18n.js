@@ -1,24 +1,35 @@
-/* TirthaKosha — UI language packs (English + हिन्दी)
-   Add a language by registering another pack in DEVI_I18N.strings and (optionally)
-   its study-content translation in DEVI_I18N.content. */
+/* TirthaKosha — UI language packs
+   English and Hindi live in this file; the other languages are registered in
+   assets/i18n-<code>.js (interface strings + assistant lexicon) and
+   assets/i18n-<code>-content.js (study content + atlas label overlay).
+   Add a language by registering its metadata here and adding those two packs. */
 (function () {
-  var I18N = window.DEVI_I18N = window.DEVI_I18N || { languages: [], strings: {}, content: {} };
+  var I18N = window.DEVI_I18N = window.DEVI_I18N || { languages: [], strings: {}, content: {}, asLex: {} };
+  if (!I18N.asLex) I18N.asLex = {};
 
   I18N.languages = [
     { code: 'en', native: 'English', english: 'English', short: 'EN', htmlLang: 'en', desc: 'Read the library in English' },
-    { code: 'hi', native: 'हिन्दी', english: 'Hindi', short: 'हिं', htmlLang: 'hi', desc: 'लाइब्रेरी हिन्दी में पढ़ें' }
+    { code: 'hi', native: 'हिन्दी', english: 'Hindi', short: 'हिं', htmlLang: 'hi', desc: 'लाइब्रेरी हिन्दी में पढ़ें', danda: true },
+    { code: 'bn', native: 'বাংলা', english: 'Bengali', short: 'বাং', htmlLang: 'bn', desc: 'বাংলায় লাইব্রেরি পড়ুন', danda: true },
+    { code: 'mr', native: 'मराठी', english: 'Marathi', short: 'मरा', htmlLang: 'mr', desc: 'मराठीत लायब्ररी वाचा', danda: true },
+    { code: 'ta', native: 'தமிழ்', english: 'Tamil', short: 'த', htmlLang: 'ta', desc: 'நூலகத்தைத் தமிழில் படியுங்கள்' },
+    { code: 'te', native: 'తెలుగు', english: 'Telugu', short: 'తె', htmlLang: 'te', desc: 'లైబ్రరీని తెలుగులో చదవండి' },
+    { code: 'kn', native: 'ಕನ್ನಡ', english: 'Kannada', short: 'ಕ', htmlLang: 'kn', desc: 'ಗ್ರಂಥಾಲಯವನ್ನು ಕನ್ನಡದಲ್ಲಿ ಓದಿ' },
+    { code: 'ml', native: 'മലയാളം', english: 'Malayalam', short: 'മ', htmlLang: 'ml', desc: 'ലൈബ്രറി മലയാളത്തിൽ വായിക്കുക' },
+    { code: 'gu', native: 'ગુજરાતી', english: 'Gujarati', short: 'ગુ', htmlLang: 'gu', desc: 'લાઇબ્રેરી ગુજરાતીમાં વાંચો' },
+    { code: 'or', native: 'ଓଡ଼ିଆ', english: 'Odia', short: 'ଓ', htmlLang: 'or', desc: 'ଓଡ଼ିଆରେ ଲାଇବ୍ରେରୀ ପଢ଼ନ୍ତୁ', danda: true }
   ];
 
   I18N.strings.en = {
-    'meta.homeTitle': 'TirthaKosha — A bilingual Devi & Tantra learning library',
-    'meta.description': 'A bilingual study portal for the ten Mahāvidyās, Devi texts, Tantras, stotras and Purāṇa sources — with English explanations, original-language links and safe beginner guidance.',
+    'meta.homeTitle': 'TirthaKosha — A multilingual Devi & Tantra learning library',
+    'meta.description': 'A multilingual study portal for the ten Mahāvidyās, Devi texts, Tantras, stotras and Purāṇa sources — with English explanations, original-language links and safe beginner guidance.',
     'meta.guideTitle': 'Study guide — TirthaKosha',
     'meta.mahasTitle': 'Ten Mahāvidyās — TirthaKosha',
     'meta.savedTitle': 'My study list — TirthaKosha',
     'meta.stotrasTitle': 'Stotras — TirthaKosha',
     'meta.detailTitle': '{name} — TirthaKosha',
 
-    'brand.sub': 'A bilingual Devi & Tantra library',
+    'brand.sub': 'A multilingual Devi & Tantra library',
     'brand.homeAria': 'TirthaKosha — home',
 
     'nav.library': 'Library',
@@ -92,7 +103,7 @@
     'as.a.fallback': 'I could not find “{q}” in the library. Try a deity’s name (Kālī, Mātaṅgī, Bagalāmukhī…), a text (Devī Māhātmya, Lalitā Sahasranāma…) or a term like “dīkṣā” or “nyāsa”.',
     'as.a.safetyQ': 'The library’s safety position, in its own words.',
     'as.a.about': 'About TirthaKosha',
-    'as.a.aboutText': 'TirthaKosha is a bilingual study library for the ten Mahāvidyās, Devī texts, stotras and Purāṇa sources. It keeps traditional claims clearly labelled, links to public texts, and gives a safe beginner routine on every study page.',
+    'as.a.aboutText': 'TirthaKosha is a multilingual study library for the ten Mahāvidyās, Devī texts, stotras and Purāṇa sources. It keeps traditional claims clearly labelled, links to public texts, and gives a safe beginner routine on every study page.',
     'as.a.guide': 'The study guide explains how to read a study page: where to start, what the source labels mean, claims versus evidence, and safe beginner practice.',
     'as.a.counts': '{entries} detailed study pages, {records} encyclopedia records, {texts} texts and hymns with reading links.',
     'as.a.method': 'I am not an AI model: I search this site’s bundled data on your device and show the passages that match. If nothing matches, I say so.',
@@ -121,7 +132,7 @@
     'search.change': '“{q}” — change search',
     'search.typeToSearch': 'Type to search the study library…',
 
-    'hero.kicker': 'A bilingual Devi & Tantra learning library',
+    'hero.kicker': 'A multilingual Devi & Tantra learning library',
     'hero.line1': 'A quiet library',
     'hero.line2': 'for the <em>Ten</em>',
     'hero.line3': '<em>Mahāvidyās</em>.',
@@ -426,7 +437,7 @@
     'record.english': 'Plain English',
     'record.citation': 'Citation',
     'record.studyPage': 'Curated study page',
-    'record.studyPageText': 'This topic also has a full bilingual study page with books, stotras and beginner guidance.',
+    'record.studyPageText': 'This topic also has a full multilingual study page with books, stotras and beginner guidance.',
     'record.openStudy': 'Open study page',
     'record.related': 'Related in the library',
     'record.relatedTexts': 'Texts named for this topic',
@@ -446,15 +457,15 @@
   };
 
   I18N.strings.hi = {
-    'meta.homeTitle': 'तीर्थकोश — देवी एवं तंत्र की द्विभाषी अध्ययन लाइब्रेरी',
-    'meta.description': 'दस महाविद्याओं, देवी ग्रंथों, तंत्रों, स्तोत्रों और पुराण-स्रोतों के लिए द्विभाषी अध्ययन पोर्टल — सरल भाषा में व्याख्या, मूल भाषा के स्रोत लिंक और नए पाठकों के लिए सुरक्षित मार्गदर्शन।',
+    'meta.homeTitle': 'तीर्थकोश — देवी एवं तंत्र की बहुभाषी अध्ययन लाइब्रेरी',
+    'meta.description': 'दस महाविद्याओं, देवी ग्रंथों, तंत्रों, स्तोत्रों और पुराण-स्रोतों के लिए बहुभाषी अध्ययन पोर्टल — सरल भाषा में व्याख्या, मूल भाषा के स्रोत लिंक और नए पाठकों के लिए सुरक्षित मार्गदर्शन।',
     'meta.guideTitle': 'अध्ययन मार्गदर्शिका — तीर्थकोश',
     'meta.mahasTitle': 'दस महाविद्याएँ — तीर्थकोश',
     'meta.savedTitle': 'मेरी अध्ययन सूची — तीर्थकोश',
     'meta.stotrasTitle': 'स्तोत्र — तीर्थकोश',
     'meta.detailTitle': '{name} — तीर्थकोश',
 
-    'brand.sub': 'देवी एवं तंत्र की द्विभाषी लाइब्रेरी',
+    'brand.sub': 'देवी एवं तंत्र की बहुभाषी लाइब्रेरी',
     'brand.homeAria': 'तीर्थकोश — मुखपृष्ठ',
 
     'nav.library': 'लाइब्रेरी',
@@ -528,7 +539,7 @@
     'as.a.fallback': '“{q}” पुस्तकालय में नहीं मिला। किसी देवी का नाम (काली, मातंगी, बगलामुखी…), कोई ग्रंथ (देवीमाहात्म्य, ललिता सहस्रनाम…) या “दीक्षा”, “न्यास” जैसा शब्द आज़माइए।',
     'as.a.safetyQ': 'पुस्तकालय का सुरक्षा-पक्ष, उसी के शब्दों में।',
     'as.a.about': 'तीर्थकोश के बारे में',
-    'as.a.aboutText': 'तीर्थकोश दस महाविद्याओं, देवी-ग्रंथों, स्तोत्रों और पुराण-स्रोतों के लिए एक द्विभाषी अध्ययन-पुस्तकालय है। यह पारंपरिक दावों को स्पष्ट रूप से पारंपरिक बताता है, सार्वजनिक ग्रंथों के लिंक देता है, और हर अध्ययन पृष्ठ पर सुरक्षित शुरुआती क्रम देता है।',
+    'as.a.aboutText': 'तीर्थकोश दस महाविद्याओं, देवी-ग्रंथों, स्तोत्रों और पुराण-स्रोतों के लिए एक बहुभाषी अध्ययन-पुस्तकालय है। यह पारंपरिक दावों को स्पष्ट रूप से पारंपरिक बताता है, सार्वजनिक ग्रंथों के लिंक देता है, और हर अध्ययन पृष्ठ पर सुरक्षित शुरुआती क्रम देता है।',
     'as.a.guide': 'अध्ययन मार्गदर्शिका बताती है कि अध्ययन पृष्ठ कैसे पढ़ें: शुरुआत कहाँ से करें, स्रोत-लेबल का अर्थ क्या है, दावा बनाम प्रमाण, और सुरक्षित शुरुआती अभ्यास।',
     'as.a.counts': '{entries} विस्तृत अध्ययन पृष्ठ, {records} विश्वकोश प्रविष्टियाँ, {texts} ग्रंथ और स्तोत्र पठन-लिंक सहित।',
     'as.a.method': 'मैं कोई AI मॉडल नहीं हूँ: मैं इस साइट के भीतर रखे डेटा को आपके ही डिवाइस पर खोजता हूँ और मेल खाते अंश दिखाता हूँ। कुछ न मिले तो साफ़ कह देता हूँ।',
@@ -557,7 +568,7 @@
     'search.change': '“{q}” — खोज बदलें',
     'search.typeToSearch': 'अध्ययन लाइब्रेरी में खोजने के लिए टाइप करें…',
 
-    'hero.kicker': 'देवी एवं तंत्र की द्विभाषी अध्ययन लाइब्रेरी',
+    'hero.kicker': 'देवी एवं तंत्र की बहुभाषी अध्ययन लाइब्रेरी',
     'hero.line1': 'एक शांत लाइब्रेरी',
     'hero.line2': 'जहाँ हैं <em>दस</em>',
     'hero.line3': '<em>महाविद्याएँ</em>।',
@@ -862,7 +873,7 @@
     'record.english': 'सरल अंग्रेज़ी',
     'record.citation': 'उद्धरण',
     'record.studyPage': 'विस्तृत अध्ययन पृष्ठ',
-    'record.studyPageText': 'इस विषय का पूरा द्विभाषी अध्ययन पृष्ठ भी है — पुस्तकें, स्तोत्र और नए पाठकों के लिए मार्गदर्शन सहित।',
+    'record.studyPageText': 'इस विषय का पूरा बहुभाषी अध्ययन पृष्ठ भी है — पुस्तकें, स्तोत्र और नए पाठकों के लिए मार्गदर्शन सहित।',
     'record.openStudy': 'अध्ययन पृष्ठ खोलिए',
     'record.related': 'पुस्तकालय में संबंधित',
     'record.relatedTexts': 'इस विषय के नामित ग्रंथ',

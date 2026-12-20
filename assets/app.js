@@ -31,16 +31,19 @@
   function savedLang() {
     try { var v = localStorage.getItem(LANG_KEY); return v && isLang(v) ? v : null; } catch (e) { return null; }
   }
-  /* Saved choice first, otherwise the browser's preferred language (hi* → Hindi) */
+  /* Saved choice first, otherwise the browser's preferred language (bn*, ta*, …) */
   function detectLang() {
     var saved = savedLang();
     if (saved) return saved;
     var prefs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
     for (var i = 0; i < prefs.length; i++) {
-      var p = String(prefs[i] || '').toLowerCase();
+      var p = String(prefs[i] || '').toLowerCase().replace(/_/g, '-');
       if (!p) continue;
-      if (p.indexOf('hi') === 0) return isLang('hi') ? 'hi' : DEFAULT_LANG;
-      if (p.indexOf('en') === 0) return DEFAULT_LANG;
+      var base = p.split('-')[0];
+      if (base === 'en') return DEFAULT_LANG;
+      for (var j = 0; j < LANGS.length; j++) {
+        if (base === LANGS[j].code || base === LANGS[j].htmlLang) return LANGS[j].code;
+      }
     }
     return DEFAULT_LANG;
   }
@@ -218,7 +221,7 @@
   function sentence(s) {
     s = String(s == null ? '' : s).trim();
     if (/[.!?।॥]$/.test(s)) return s;
-    return s + (lang === 'hi' ? '।' : '.');
+    return s + (langInfo(lang).danda ? '।' : '.');
   }
 
   var REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -1646,26 +1649,38 @@
   function persistSavedAtlas() {
     try { localStorage.setItem(SAVED_ATLAS_KEY, JSON.stringify(state.savedAtlas)); } catch (e) {}
   }
-  function colName(c) { if (!c) return ''; return (lang !== 'en' && c.hi) ? c.hi : c.en; }
-  function colBlurb(c) { if (!c) return ''; return (lang !== 'en' && c.blurbHi) ? c.blurbHi : c.blurb; }
+  /* The active content pack may carry an `atlas` overlay: translated collection
+     names/blurbs and evidence/practice labels/notes. Hindi's overlay is its
+     legacy `hi` / `blurbHi` / tuple[1],tuple[4] data in atlas-data.js. */
+  function atlasPack() { return contentPack().atlas || {}; }
+  function colName(c) {
+    if (!c) return '';
+    var ov = atlasPack().collections && atlasPack().collections[c.id];
+    if (ov && ov.name) return ov.name;
+    return (lang === 'hi' && c.hi) ? c.hi : c.en;
+  }
+  function colBlurb(c) {
+    if (!c) return '';
+    var ov = atlasPack().collections && atlasPack().collections[c.id];
+    if (ov && ov.blurb) return ov.blurb;
+    return (lang === 'hi' && c.blurbHi) ? c.blurbHi : c.blurb;
+  }
   function kindLabel(k) { return k === 'all' ? t('kind.all') : t('kind.' + k); }
-  function evBadge(code) {
-    var v = code && A_EV[code];
+  function atlasBadge(map, code, group, toneDefault) {
+    var v = code && map[code];
     if (!v) return null;
-    var hi = lang !== 'en' && v[1];
-    return { label: hi ? v[1] : v[0], tone: v[2] || 'scholarly', desc: hi ? (v[4] || v[3] || '') : (v[3] || '') };
+    var ov = atlasPack()[group] && atlasPack()[group][code];
+    var label = (ov && ov.label) || ((lang === 'hi' && v[1]) ? v[1] : v[0]);
+    var desc = (ov && ov.note) || ((lang === 'hi' && v[4]) ? v[4] : (v[3] || ''));
+    return { label: label, tone: v[2] || toneDefault, desc: desc };
   }
-  function prBadge(code) {
-    var v = code && A_PR[code];
-    if (!v) return null;
-    var hi = lang !== 'en' && v[1];
-    return { label: hi ? v[1] : v[0], tone: v[2] || 'caution', desc: hi ? (v[4] || v[3] || '') : (v[3] || '') };
-  }
+  function evBadge(code) { return atlasBadge(A_EV, code, 'evidence', 'scholarly'); }
+  function prBadge(code) { return atlasBadge(A_PR, code, 'practice', 'caution'); }
   function badgeHTML(b, extra) {
     if (!b) return '';
     return '<span class="badge' + (extra ? ' ' + extra : '') + ' tone-' + esc(b.tone) + '">' + esc(b.label) + '</span>';
   }
-  function recSubtitle(r) { return (lang !== 'en' && r.subtitleHi) ? r.subtitleHi : (r.subtitle || ''); }
+  function recSubtitle(r) { return (lang === 'hi' && r.subtitleHi) ? r.subtitleHi : (r.subtitle || ''); }
   function recGlyph(r) {
     var src = /[\u0900-\u097f]/.test(r.original || '') ? r.original : r.name;
     return firstCluster(src);
@@ -2460,7 +2475,9 @@
       collections: A_COLS,
       evidence: A_EV,
       practice: A_PR,
-      cacheKey: 'v1|' + lang + '|' + (DATA.updated || '')
+      lex: (I18N.asLex && I18N.asLex[lang]) || null,
+      labels: contentPack().atlas || null,
+      cacheKey: 'v2|' + lang + '|' + (DATA.updated || '')
     };
   }
   function asFallback(q) {

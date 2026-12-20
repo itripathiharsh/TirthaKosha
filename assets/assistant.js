@@ -16,15 +16,21 @@
      TirthaAssistant.answer(query, ctx)  -> plain object (see empty() in answer)
      ctx = {
        t: function (key, vars) -> string,   // interface string in the active language
-       lang: 'en' | 'hi',
+       lang: 'en' | 'hi' | 'bn' | 'mr' | 'ta' | 'te' | 'kn' | 'ml' | 'gu' | 'or',
        entries: [ ...localised study entries... ],
        more: DEVI_DATA.more,
        records: ATLAS_DATA.records,
        collections: ATLAS_DATA.collections,
        evidence: ATLAS_DATA.evidence,
        practice: ATLAS_DATA.practice,
+       lex: DEVI_I18N.asLex[lang] || null,  // native-script names, stop/intent words, chip templates
+       labels: contentPack().atlas || null, // translated atlas collection / badge labels
        cacheKey: 'anything that changes when the data/language changes'
      }
+     English and Hindi intent words are built in; every other language supplies
+     its own word lists through ctx.lex (see assets/i18n-<code>.js). Names in
+     any script are matched as native-script tokens, so no transliteration of
+     Tamil, Bengali, etc. is needed.
    The result contains plain strings only; app.js renders it with esc().
    ========================================================================== */
 (function (root) {
@@ -88,15 +94,19 @@
 
   function fold(s) {
     s = String(s == null ? '' : s);
+    if (s.normalize) s = s.normalize('NFC');
     if (DEVA_RE.test(s)) s = devToLatin(s);
-    if (s.normalize) s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    if (s.normalize) s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').normalize('NFC');
     s = s.toLowerCase();
+    /* zero-width joiners/non-joiners are not part of a word */
+    s = s.replace(/[\u200c\u200d]/g, '');
     s = s.replace(/chh/g, 'c').replace(/ch/g, 'c').replace(/sh/g, 's').replace(/w/g, 'v');
     s = s.replace(/aa/g, 'a').replace(/ii/g, 'i').replace(/ee/g, 'i').replace(/oo/g, 'u').replace(/uu/g, 'u');
     return s;
   }
+  /* Letters, combining marks (vowel signs) and digits of any script are kept. */
   function tokensOf(s, keepShort) {
-    var parts = fold(s).split(/[^a-z0-9]+/), out = [], i;
+    var parts = fold(s).split(/[^\p{L}\p{M}\p{N}]+/u), out = [], i;
     for (i = 0; i < parts.length; i++) if (keepShort ? parts[i].length > 0 : parts[i].length >= 2) out.push(parts[i]);
     return out;
   }
@@ -104,7 +114,14 @@
   /* Words that carry no topical meaning in a question. They are stored in
      folded form, because query tokens are folded before lookup. */
   var STOP = {};
-  function stopWords(str) { str.split(' ').forEach(function (w) { if (w) STOP[fold(w)] = 1; }); }
+  function stopWords(str) {
+    String(Array.isArray(str) ? str.join(' ') : (str || '')).split(/\s+/).forEach(function (w) { if (w) STOP[fold(w)] = 1; });
+  }
+  /* a folded word list from a language lexicon (string or array) */
+  function lexWords(lex, key) {
+    if (!lex || !lex[key]) return [];
+    return words(Array.isArray(lex[key]) ? lex[key].join(' ') : String(lex[key]));
+  }
   stopWords('a an the is are am was were be been being of to in on for with about and or but what which who whom whose how do does did ' +
    'can could should would will shall may might must i me my mine we our us you your yours it its this that these those there here ' +
    'please tell give show find explain describe list some any from by at as into than then so if not no yes ok okay hey hi hello namaste ' +
@@ -274,9 +291,11 @@
   }
 
   function buildIndex(ctx) {
-    var entries = ctx.entries || [], records = ctx.records || [], more = ctx.more || {};
-    var idx = { entries: [], docs: [], byId: {}, recById: {}, colName: {} };
+    var entries = ctx.entries || [], records = ctx.records || [], more = ctx.more || {}, lex = ctx.lex || {};
+    var idx = { entries: [], docs: [], byId: {}, recById: {}, colName: {}, labels: ctx.labels || {}, lex: lex };
     var i, j;
+    if (lex.stop) stopWords(lex.stop);
+    if (lex.greet) stopWords(lex.greet);
     for (i = 0; i < entries.length; i++) {
       var e = entries[i];
       var variants = [], seen = {};
@@ -293,6 +312,12 @@
       addVariant(e.native, true);
       addVariant(String(e.id).replace(/-/g, ' '), true);
       for (j = 0; j < (e.aliases || []).length; j++) addVariant(e.aliases[j], false);
+      /* native-script names from the language pack, e.g. asLex.bn.names.kali = ['কালী', 'কালিকা'] */
+      var nativeNames = lex.names && lex.names[e.id];
+      if (nativeNames) {
+        if (!Array.isArray(nativeNames)) nativeNames = [nativeNames];
+        for (j = 0; j < nativeNames.length; j++) addVariant(nativeNames[j], true);
+      }
       var ed = { ref: e, type: 'entry', tokens: entryDoc(e, more), variants: variants, nameFold: ' ' + tokensOf(e.name).join(' ') + ' ' };
       idx.entries.push(ed);
       idx.docs.push(ed);
@@ -328,7 +353,10 @@
       /* "matangidevi", "kalimata", "tarama", "kalis" — name with a common suffix */
       if (rest === 'devi' || rest === 'dewi' || rest === 'mata' || rest === 'ma' || rest === 's' || rest === 'es') return 0.9;
     }
-    if (v.length >= 4 && q.length > v.length && q.length - v.length <= 2 && q.lastIndexOf(v, 0) === 0) return 0.88;
+    /* native scripts add case/possessive suffixes to names ("মাতঙ্গীর", "மாதங்கியின்");
+       allow a slightly longer suffix there than for Latin spellings */
+    var native = /[^\x00-\x7f]/.test(v);
+    if (v.length >= (native ? 3 : 4) && q.length > v.length && q.length - v.length <= (native ? 5 : 2) && q.lastIndexOf(v, 0) === 0) return 0.88;
     if (v.length >= 5 && q.length >= 5) {
       var sv = skel(v), sq = skel(q);
       if (sv.length >= 4 && sv === sq) return 0.78;
@@ -484,31 +512,51 @@
   function colName(idx, lang, id) {
     var c = idx.colName[id];
     if (!c) return '';
+    var ov = idx.labels && idx.labels.collections && idx.labels.collections[id];
+    if (ov && ov.name) return ov.name;
     return (lang === 'hi' && c.hi) ? c.hi : c.en;
   }
-  function badgeOf(arr, heading) {
-    if (!arr || !arr.length) return null;
-    return { label: arr[0], heading: heading, tone: arr[2] || '', note: arr[3] || '' };
+  function badgeOf(idx, map, code, lang, group) {
+    var v = code && map && map[code];
+    if (!v) return null;
+    var ov = idx.labels && idx.labels[group] && idx.labels[group][code];
+    return {
+      label: (ov && ov.label) || ((lang === 'hi' && v[1]) ? v[1] : v[0]),
+      tone: v[2] || '',
+      note: (ov && ov.note) || ((lang === 'hi' && v[4]) ? v[4] : (v[3] || ''))
+    };
   }
   function badgesFor(r, ctx, idx, lang) {
     var out = [], ev, pr;
-    ev = ctx.evidence && r.evidence && ctx.evidence[r.evidence];
-    pr = ctx.practice && r.practiceLevel && ctx.practice[r.practiceLevel];
-    if (ev) out.push({ heading: ctx.t('as.a.evidence'), label: (lang === 'hi' && ev[1]) ? ev[1] : ev[0], tone: ev[2] || '', note: (lang === 'hi' && ev[4]) ? ev[4] : (ev[3] || '') });
-    if (pr) out.push({ heading: ctx.t('as.a.practice'), label: (lang === 'hi' && pr[1]) ? pr[1] : pr[0], tone: pr[2] || '', note: (lang === 'hi' && pr[4]) ? pr[4] : (pr[3] || '') });
+    ev = badgeOf(idx, ctx.evidence, r.evidence, lang, 'evidence');
+    pr = badgeOf(idx, ctx.practice, r.practiceLevel, lang, 'practice');
+    if (ev) out.push({ heading: ctx.t('as.a.evidence'), label: ev.label, tone: ev.tone, note: ev.note });
+    if (pr) out.push({ heading: ctx.t('as.a.practice'), label: pr.label, tone: pr.tone, note: pr.note });
     return out;
   }
 
   /* suggestion chips (queries, not links) */
-  function starters(T, lang) {
+  function starters(T, lang, lex) {
+    if (lex && Array.isArray(lex.starters) && lex.starters.length) return lex.starters.slice();
     if (lang === 'hi') {
       return ['मातंगी कौन हैं?', 'काली की उपासना कैसे करें?', 'मातंगी मंत्र साधना', 'तारा के स्त्रोत', 'दीक्षा क्या है?'];
     }
     return ['Who is Mataṅgī?', 'How to worship Kālī?', 'Mātaṅgī mantra sādhanā', 'Stotras for Tārā', 'What is dīkṣā?'];
   }
-  function entrySuggestions(e, T, lang) {
+  function entrySuggestions(e, T, lang, lex) {
     var n = String(e.name || '').split(' / ')[0], out = [];
-    if (lang === 'hi') {
+    /* use the native-script form of the name in chips when the pack provides it */
+    var nm = lex && lex.names && e.id && lex.names[e.id];
+    if (Array.isArray(nm) && nm.length) n = nm[0];
+    else if (typeof nm === 'string' && nm) n = nm.split(/\s*\/\s*/)[0];
+    function fill(s) { return String(s).replace(/\{n\}/g, n); }
+    if (lex && (lex.worshipT || lex.who)) {
+      out.push(fill(lex.worshipT || '{n}'));
+      if (e.sadhana) out.push(fill(lex.sadhanaT || '{n}'));
+      out.push(fill(lex.booksT || '{n}'));
+      out.push(fill(lex.textsT || '{n}'));
+      if (!e.sadhana) out.push(fill(lex.who || '{n}'));
+    } else if (lang === 'hi') {
       out.push(n + ' की उपासना कैसे करें?');
       if (e.sadhana) out.push(n + ' मंत्र साधना');
       out.push(n + ' की पुस्तकें');
@@ -555,7 +603,7 @@
     var T = ctx.t;
     return {
       kind: 'fallback', glyph: 'ॐ', title: '', sub: '',
-      lead: '', paras: [], bullets: [], links: [], suggestions: starters(T, ctx.lang || 'en'),
+      lead: '', paras: [], bullets: [], links: [], suggestions: starters(T, ctx.lang || 'en', ctx.lex),
       badges: [], note: '', warn: ''
     };
   }
@@ -577,7 +625,7 @@
     if (e.books && e.books.length) out.links.push(link('#/' + e.id + '/books', T('as.linkBooks'), 'books', e.name + ' · ' + e.books.length));
     if (e.stotras && e.stotras.length) out.links.push(link('#/' + e.id + '/stotras', T('as.linkTexts'), 'texts', e.name + ' · ' + (e.stotras.length + ((ctx.more && ctx.more[e.id]) || []).length)));
     out.note = T('as.a.entry', { name: e.name });
-    out.suggestions = entrySuggestions(e, T, ctx.lang || 'en');
+    out.suggestions = entrySuggestions(e, T, ctx.lang || 'en', ctx.lex);
     return out;
   }
 
@@ -594,7 +642,7 @@
     out.links.unshift(link('#/' + e.id + '/practice', T('tab.practice'), 'practice', e.name));
     if (e.sadhana) out.links.push(link('#/' + e.id + '/sadhana', T('as.linkSheet'), 'sheet', e.name));
     out.links.push(link('#/guide', T('as.linkGuide'), 'guide', ''));
-    out.suggestions = entrySuggestions(e, T, ctx.lang || 'en');
+    out.suggestions = entrySuggestions(e, T, ctx.lang || 'en', ctx.lex);
     return out;
   }
 
@@ -618,7 +666,7 @@
     ];
     if (s.sourceUrl) out.links.push(link(s.sourceUrl, s.sourceShort || hostOf(s.sourceUrl), 'ext', T('worship.sadhanaSource') + ' · ' + (s.source || ''), true));
     out.note = s.lead || '';
-    out.suggestions = entrySuggestions(e, T, ctx.lang || 'en');
+    out.suggestions = entrySuggestions(e, T, ctx.lang || 'en', ctx.lex);
     return out;
   }
 
@@ -641,7 +689,7 @@
     }
     out.links.push(link('#/' + e.id, e.name, 'study', T('as.linkStudy')));
     out.note = e.note || '';
-    out.suggestions = entrySuggestions(e, T, ctx.lang || 'en');
+    out.suggestions = entrySuggestions(e, T, ctx.lang || 'en', ctx.lex);
     return out;
   }
 
@@ -665,7 +713,7 @@
       if (/^https:\/\//.test(s[2] || '')) out.links.push(link(s[2], s[0], 'ext', hostOf(s[2]), true));
     }
     out.links.push(link('#/' + e.id, e.name, 'study', T('as.linkStudy')));
-    out.suggestions = entrySuggestions(e, T, ctx.lang || 'en');
+    out.suggestions = entrySuggestions(e, T, ctx.lang || 'en', ctx.lex);
     return out;
   }
 
@@ -680,7 +728,7 @@
       link('#/' + e.id + '/benefits', T('as.linkBenefits'), 'study', e.name),
       link('#/' + e.id, e.name, 'study', T('as.linkStudy'))
     ];
-    out.suggestions = entrySuggestions(e, T, ctx.lang || 'en');
+    out.suggestions = entrySuggestions(e, T, ctx.lang || 'en', ctx.lex);
     return out;
   }
 
@@ -698,7 +746,7 @@
       link('#/' + e.id, e.name, 'study', T('as.linkStudy')),
       link('#/guide', T('as.linkGuide'), 'guide', '')
     ];
-    out.suggestions = entrySuggestions(e, T, ctx.lang || 'en');
+    out.suggestions = entrySuggestions(e, T, ctx.lang || 'en', ctx.lex);
     return out;
   }
 
@@ -740,9 +788,13 @@
       if (rr && rr !== r) out.links.push(link(recordHref(rr), rr.name, 'record', kindLabel(T, rr.kind)));
     });
     if (opts && opts.entry) {
-      out.suggestions = entrySuggestions(opts.entry, T, lang);
+      out.suggestions = entrySuggestions(opts.entry, T, lang, ctx.lex);
+    } else if (lang === 'hi') {
+      out.suggestions = r.kind === 'deity' ? ['किसी देवी की उपासना कैसे करें?', 'सुरक्षा-नोट', 'काली कौन हैं?'] : out.suggestions;
+    } else if (ctx.lex && Array.isArray(ctx.lex.recordChips) && ctx.lex.recordChips.length) {
+      out.suggestions = ctx.lex.recordChips.slice();
     } else if (r.kind === 'deity') {
-      out.suggestions = lang === 'hi' ? ['किसी देवी की उपासना कैसे करें?', 'सुरक्षा-नोट', 'विश्वकोश में खोजिए'] : ['How to worship a deity safely?', 'Safety notes', 'What is in the encyclopedia?'];
+      out.suggestions = ['How to worship a deity safely?', 'Safety notes', 'What is in the encyclopedia?'];
     }
     return out;
   }
@@ -779,7 +831,7 @@
       return out;
     }
     out.links.push(link('#/encyclopedia', T('as.linkEncy'), 'ency', ''));
-    if (entry) out.suggestions = entrySuggestions(entry, T, lang);
+    if (entry) out.suggestions = entrySuggestions(entry, T, lang, ctx.lex);
     return out;
   }
 
@@ -813,7 +865,9 @@
   }
 
   function aboutAnswer(ctx, idx, qTokens, forceMethod) {
-    var T = ctx.t, out = empty(ctx), method = forceMethod || !qTokens.length || hasAny(qTokens, words('llm ai chatbot bot method work works'));
+    var T = ctx.t, out = empty(ctx);
+    var methodWords = words('llm ai chatbot bot method work works').concat(lexWords(ctx.lex, 'aboutMethod'));
+    var method = forceMethod || !qTokens.length || hasAny(qTokens, methodWords);
     out.kind = 'about';
     out.glyph = 'ॐ';
     out.title = method ? T('as.title') : T('as.a.about');
@@ -853,7 +907,8 @@
     out.glyph = 'ॐ';
     out.title = T('tab.practice');
     out.sub = T('as.linkGuide');
-    out.lead = T('as.a.worship', { name: ctx.lang === 'hi' ? T('nav.mahas') : 'the Mahāvidyās' });
+    var lex = ctx.lex || {};
+    out.lead = T('as.a.worship', { name: lex.mahas || (ctx.lang === 'hi' ? T('nav.mahas') : 'the Mahāvidyās') });
     out.bullets = [T('as.a.safe2'), T('as.a.safe1')];
     out.links = [link('#/guide', T('as.linkGuide'), 'guide', ''), link('#/encyclopedia', T('as.linkEncy'), 'ency', '')];
     var e0 = idx.entries.length ? idx.entries[0].ref : null;
@@ -861,7 +916,7 @@
       var en = idx.entries[i].ref;
       out.links.push(link('#/' + en.id + '/practice', en.name, 'practice', T('tab.practice')));
     }
-    out.suggestions = entrySuggestions(e0 || { name: 'Kālī' }, T, ctx.lang || 'en');
+    out.suggestions = entrySuggestions(e0 || { id: 'kali', name: 'Kālī' }, T, ctx.lang || 'en', lex);
     return out;
   }
 
@@ -889,11 +944,21 @@
   function answerInner(query, ctx) {
     if (!ctx) ctx = {};
     if (!ctx.t) ctx.t = function (k) { return k; };
-    var T = ctx.t, lang = ctx.lang === 'hi' ? 'hi' : 'en';
+    var T = ctx.t, lang = ctx.lang || 'en';
     ctx.lang = lang;
     var raw = String(query == null ? '' : query).replace(/\s+/g, ' ').trim();
     var idx = getIndex(ctx);
     var qTokens, qKey, rawToks, rawFold, plain, entry, best, e, g;
+    /* native-language word lists from the active lexicon, added to the built-in English/Hindi ones */
+    var lex = ctx.lex || {};
+    var LA = {
+      greet: lexWords(lex, 'greet'), safety: lexWords(lex, 'safety'), worship: lexWords(lex, 'worship'),
+      sadhana: lexWords(lex, 'sadhana'), books: lexWords(lex, 'books'), texts: lexWords(lex, 'texts'),
+      benefits: lexWords(lex, 'benefits'), about: lexWords(lex, 'about'), aboutHard: lexWords(lex, 'aboutHard'),
+      help: lexWords(lex, 'help'), safetyQ: lexWords(lex, 'safetyQ'), worshipQ: lexWords(lex, 'worshipQ')
+    };
+    var HARD_BASE = words('llm ai chatbot bot method data source sources tirthakosha');
+    var aboutHardAll = ABOUT_HARD.concat(LA.aboutHard, HARD_BASE);
 
     if (!raw) return helpAnswer(ctx, idx);
 
@@ -904,24 +969,24 @@
     qKey = qTokens.join(' ');
 
     /* 1. about the assistant / the library itself */
-    if (isAboutRaw(plain, rawFold) || hasAny(qTokens, ABOUT)) {
+    if (isAboutRaw(plain, rawFold) || hasAny(qTokens, ABOUT.concat(LA.about, LA.aboutHard, LA.help))) {
       e = findEntry(qTokens, qKey, idx);
-      if (!e || hasAny(qTokens, ABOUT_HARD)) {
-        if (qTokens.length && hasAny(qTokens, HELP_ONLY) && !hasAny(qTokens, words('llm ai chatbot bot method data source sources tirthakosha'))) return helpAnswer(ctx, idx);
+      if (!e || hasAny(qTokens, aboutHardAll)) {
+        if (qTokens.length && hasAny(qTokens, HELP_ONLY.concat(LA.help)) && !hasAny(qTokens, HARD_BASE.concat(LA.aboutMethod))) return helpAnswer(ctx, idx);
         return aboutAnswer(ctx, idx, qTokens);
       }
     }
 
     /* 2. pure greeting / no usable words */
     if (!qTokens.length) {
-      for (g = 0; g < rawToks.length; g++) if (GREET[rawToks[g]]) return greetingAnswer(ctx);
+      for (g = 0; g < rawToks.length; g++) if (GREET[rawToks[g]] || hasAny([rawToks[g]], LA.greet)) return greetingAnswer(ctx);
       return helpAnswer(ctx, idx);
     }
 
     entry = findEntry(qTokens, qKey, idx);
 
     /* 3. safety questions */
-    var safetyHit = hasAny(qTokens, SAFETY)
+    var safetyHit = hasAny(qTokens, SAFETY.concat(LA.safety))
       || / (is it|is this|is that) (ok|okay|safe|allowed|fine) /.test(plain)
       || / safe to /.test(plain)
       || / (can|should) i (chant|worship|do|read|recite|practice|keep|use|say|perform) /.test(plain)
@@ -943,11 +1008,11 @@
         best = findRecord(qTokens, qKey, idx);
         if (best) return recordAnswer(best.rec, ctx, idx, { entry: idx.byId[best.rec.id] || null });
       }
-      if (e.sadhana && hasAny(qTokens, SADHANA)) return sadhanaAnswer(e, ctx, idx);
-      if (hasAny(qTokens, WORSHIP)) return worshipAnswer(e, ctx, idx);
-      if (hasAny(qTokens, BOOKS)) return booksAnswer(e, ctx, idx);
-      if (hasAny(qTokens, TEXTS)) return textsAnswer(e, ctx, idx);
-      if (hasAny(qTokens, BENEFITS)) return benefitsAnswer(e, ctx, idx);
+      if (e.sadhana && hasAny(qTokens, SADHANA.concat(LA.sadhana))) return sadhanaAnswer(e, ctx, idx);
+      if (hasAny(qTokens, WORSHIP.concat(LA.worship))) return worshipAnswer(e, ctx, idx);
+      if (hasAny(qTokens, BOOKS.concat(LA.books))) return booksAnswer(e, ctx, idx);
+      if (hasAny(qTokens, TEXTS.concat(LA.texts))) return textsAnswer(e, ctx, idx);
+      if (hasAny(qTokens, BENEFITS.concat(LA.benefits))) return benefitsAnswer(e, ctx, idx);
       return entryAnswer(e, ctx, idx, { record: idx.recById[e.id] });
     }
 
@@ -956,9 +1021,9 @@
     if (best) return recordAnswer(best.rec, ctx, idx, { entry: idx.byId[best.rec.id] || null });
 
     /* 6. general facet questions with no entry named */
-    if (hasAny(qTokens, SAFETY_Q)) return generalSafety(ctx, idx, null);
+    if (hasAny(qTokens, SAFETY_Q.concat(LA.safetyQ))) return generalSafety(ctx, idx, null);
     if (/ (can|should) i (chant|worship|do|read|recite|practice|keep|use|say) /.test(plain)) return generalSafety(ctx, idx, null);
-    if (hasAny(qTokens, WORSHIP_Q)) return generalWorship(ctx, idx);
+    if (hasAny(qTokens, WORSHIP_Q.concat(LA.worshipQ))) return generalWorship(ctx, idx);
 
     /* 7. ranked search over everything */
     return searchAnswer(raw, qTokens, ctx, idx, null);
@@ -968,6 +1033,6 @@
     answer: answer,
     fold: fold,
     tokens: function (s) { return contentTokens(s); },
-    suggestions: function (ctx) { return starters((ctx && ctx.t) || function (k) { return k; }, (ctx && ctx.lang) === 'hi' ? 'hi' : 'en'); }
+    suggestions: function (ctx) { return starters((ctx && ctx.t) || function (k) { return k; }, (ctx && ctx.lang) || 'en', ctx && ctx.lex); }
   };
 })(typeof window !== 'undefined' ? window : this);
