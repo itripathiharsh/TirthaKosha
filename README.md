@@ -1,9 +1,16 @@
-# Devi Knowledge Portal — v2 rebuild
+# TirthaKosha — a bilingual Devi & Tantra learning library
 
-A static, no-build website (plain HTML, CSS and JavaScript) that rebuilds the
-original single-file *Devi Knowledge Portal* from the ground up as a more
-"premium" study library — new layout, new interactive components, real motion —
-and expands its study data.
+**TirthaKosha** (तीर्थकोश, "a treasury of sacred fords") is a static, no-build
+website (plain HTML, CSS and JavaScript) built up from an earlier single-file
+study site into a premium learning library — deep indigo/aubergine design, real
+motion, credited artwork for each deity, English + हिन्दी, a 595-record
+encyclopedia, and a clear, safety-first **How to worship** page for every
+entry.
+
+The site was renamed from *Devi Knowledge Portal* to **TirthaKosha**. Internal
+names are kept so nothing breaks: the Cloudflare Worker is still called
+`devi-knowledge-portal` and browser storage keys still start with `dkp-`
+(`dkp-lang-v1`, `dkp-saved-v1`, `dkp-saved-atlas-v1`).
 
 ## Files
 
@@ -14,9 +21,12 @@ and expands its study data.
 | `assets/data.js` | Curated study data (`window.DEVI_DATA`): 11 entries, 80 additional verified stotra links, research library (English source data — never translated in place) |
 | `assets/atlas-data.js` | Generated encyclopedia data (`window.ATLAS_DATA`): 595 records in 13 collections — deities, texts, hymns, readings, glossary, books examined and source register, each with an evidence level and (where applicable) a practice-guidance level. Built file — edit the sources, then rebuild |
 | `tools/build-atlas-data.js` | Node script that turns the research Atlas extract into `assets/atlas-data.js` (see *Rebuilding the encyclopedia data*) |
+| `assets/art-data.js` | Generated artwork index (`window.TIRTHA_ART`): 78 deity entries, each with its local file, pixel size, Wikimedia Commons file page, artist and licence. Built file — write it with `tools/fetch-art.js` |
+| `assets/img/art/` | Local copies of the artwork (76 files, ≈ 25 MB of 720px-wide images) so the site itself needs no network access for pictures |
+| `tools/fetch-art.js` | Node script that looks up each figure's Wikipedia lead image, checks its Wikimedia Commons licence, downloads the thumbnail and writes `assets/art-data.js` |
 | `assets/i18n.js` | Interface string packs (`window.DEVI_I18N.strings.en` / `.hi`) and the `languages` list that drives the gate and the switcher |
 | `assets/i18n-hi-content.js` | Hindi study content (`DEVI_I18N.content.hi`): entry subtitle / intro / overview / benefits / practice / safety / note, the study guide, research-library descriptions |
-| `assets/app.js` | Hash router, i18n engine (`t()`, `tr()`, `locEntry()`, `applyLang()`), language gate + switcher, and all interactive components (wheel selector, search overlay, filters with sliding indicator, spotlight/tilt cards, animated tabs, reveals, count-up, particle canvas, study list, question generator) |
+| `assets/app.js` | Hash router, i18n engine (`t()`, `tr()`, `locEntry()`, `applyLang()`), language gate + switcher, and all interactive components (wheel selector, search overlay, filters with sliding indicator, spotlight/tilt cards, animated tabs, reveals, count-up, particle canvas, study list, question generator, artwork helpers + credit lines, how-to-worship renderer and the Atlas record practice box) |
 
 No dependencies, no build step. Open `index.html` in a browser, or host the
 folder on any static host.
@@ -31,7 +41,7 @@ of this folder are the repository root).
   `index.html` at the root.
 - **Any other static host:** upload the folder as-is.
 - **Cloudflare Workers (static assets):** the folder includes `wrangler.jsonc`
-  (assets-only Worker named `devi-knowledge-portal`, no build step). Run
+  (assets-only Worker named `devi-knowledge-portal`, no build step — the folder keeps its historical name; the site itself is TirthaKosha). Run
   `npx wrangler login` once, then `npx wrangler deploy` from inside this folder
   to publish to `https://devi-knowledge-portal.<your-workers-subdomain>.workers.dev`.
   `.assetsignore` keeps the README and config files out of the upload.
@@ -63,12 +73,15 @@ names as the original site.
   headline, staggered entrance, scroll cue and **count-up statistics**.
 - **Interactive wheel of the ten Mahāvidyās** — a rotating 10-node wheel with
   ornamental SVG rings and tick marks. Pick a node (click, dot, prev/next
-  buttons or ← → keys) and the wheel turns to that goddess, the centre glyph
-  swaps, the halo takes her accent colour, and a detail preview slides in with
-  quick facts, "Open study page" and save button.
+  buttons or ← → keys) and the wheel turns to that goddess, the centre
+  medallion and the panel medallion swap to her artwork, the halo takes her
+  accent colour, and a detail preview slides in with quick facts, "Open study
+  page" and save button.
 - **Catalogue** with a search bar, a sliding-pill filter (All, Ten Mahāvidyās,
   Stotras, My study list) and **spotlight + 3D-tilt cards** in per-entry accent
-  colours that stagger in.
+  colours that stagger in. Cards with artwork carry the picture on top over a
+  soft blurred backdrop; the one entry without artwork (Maṅgala-Caṇḍikā Stotram)
+  keeps its glyph plate.
 - **Ask band**: general study-question box with copy-to-clipboard, research
   library links, and a guide teaser card.
 
@@ -79,12 +92,16 @@ names as the original site.
   typed to the catalogue).
 
 **Study pages** (`#/kali`, `#/tara`, …)
-- Split-word animated title, accent-coloured aura and rotating symbol plate.
+- Split-word animated title, accent-coloured aura and a hero plate that shows
+  the deity's **credited artwork** (or the glyph plate where no free image
+  exists), with the artist, licence and a link to the Wikimedia Commons file
+  page right beside it.
 - Sticky tab bar with a **sliding underline indicator** and arrow-key support:
   Overview, Books & Tantras, Stotras & texts, Benefits & meaning, How to
   worship, Original language.
 - Result rows fade up in sequence; prev/next pager; per-topic study-question
   box with a copy button and confirmation toast.
+- The **How to worship** tab is described in its own section below.
 
 **Global**
 - Scroll-progress bar, cursor light, reveal-on-scroll, glass header on scroll,
@@ -98,6 +115,79 @@ names as the original site.
 **Study guide** (`#/guide`): where to start, the ten Mahāvidyās at a glance
 table, how to read source labels, claims vs evidence, beginner safety, research
 library — with an on-page table of contents.
+
+## How to worship (the "How to worship" tab)
+
+Every study page opens the practice tab with the same four panels. Nothing in
+them invents a ritual: the routine is general devotional guidance, and every
+warning in the library's own practice text is shown, not hidden.
+
+1. **Hero panel** — the library's own guidance line in full, set as a serif
+   quote card labelled *"The library's own words for Kālī"*, the safety
+   callout, and two lists beside it: **Not without lineage guidance** (lines
+   that warn — advanced mantra, nyāsa, homa, initiation, "should not be
+   improvised"…) and **Worth knowing** (any remaining note that is not a
+   warning, e.g. on Maṅgala-Caṇḍikā Stotram and Mātaṅgī). Entries whose single
+   guidance line contains both the beginner advice and the warning show just
+   the quote card; nothing is repeated as a "step".
+2. **Six-step beginner routine** — *Find a clean, quiet place · Sit
+   comfortably · Offer a flower or water · Recite a hymn you can pronounce ·
+   Reflect on its meaning · Close with a personal prayer.* Each step is a card
+   with its own icon and one sentence of plain description, followed by a
+   source line: *"Steps summarised from the library's beginner guidance for
+   each study page."*
+3. **Measures for a beginner** — five tiles: **Where** (a clean, quiet place),
+   **How long** (as long as you are comfortable; no fixed duration is
+   recorded), **What is enough** (a flower or water where customary, and a
+   publicly available hymn with its meaning), **What not to do** (red-tinted:
+   do not improvise bīja-mantras, nyāsa, yantra-prayoga or homa from a web
+   page), and **What this library records** — the linked Atlas record's
+   practice-guidance + evidence badges (e.g. *Review needed · Research lead*)
+   with a link to the full record (`#/record/deity/<id>`).
+4. **Where to read more** — one row per stotra on the page (title, short
+   description, *Read text*), then two buttons that jump to the other tabs:
+   *All N texts on this page* and *Books & Tantras (N)*.
+
+The **record page** (`#/record/deity/kali`) carries a compact version: a
+practice-guidance box with an icon by tone (open / mixed / caution / closed),
+the badge and the library's line; then, for deities, *How a beginner can
+approach this deity* — the same six titles as a numbered list with a note that
+no deity-specific procedure is recorded — and a gold **Open the how-to-worship
+page** link. Books, hymns and other non-deity records keep the compact box
+only.
+
+## Artwork (Wikimedia Commons, credited)
+
+- **78 deity entries** carry a locally stored image under `assets/img/art/`
+  (76 files, ≈ 25 MB of 720px-wide thumbnails; a few entries share one file
+  where the same museum piece illustrates several forms). All ten wheel
+  Mahāvidyās have art, so the wheel centre and side panel always show a
+  picture.
+- **Where images appear:** home catalogue cards, the wheel centre medallion and
+  wheel side panel, encyclopedia cards (only on deity records that have art),
+  the study-page hero plate, and the deity record hero.
+- **Credit is always visible next to the image:** *Artwork: {artist} ·
+  {licence} · Wikimedia Commons* — the Commons link opens the original file
+  page in a new tab. The data lives in `assets/art-data.js`.
+- **Free licences only:** the fetch tool accepts public domain, CC0, CC BY and
+  CC BY-SA files and refuses everything else. It also tidies messy Commons
+  author fields (duplicated "Unknown author", image URLs, "derivative work"
+  notes, "(talk)" suffixes) before writing the credit line.
+- **What has no image:** only figures whose Wikipedia article has no lead image
+  or whose lead image is not free. Kāmākhyā uses the Kāmākhyā Temple article
+  photo; Maṅgala-Caṇḍikā Stotram and four encyclopedia-only forms (Jvālāmukhī,
+  Aṣṭalakṣmī, Gaṇapati Dvija, Gaṇapati Dhundhi) keep the glyph plate.
+- **Refreshing the art:**
+
+  ```
+  node tools/fetch-art.js                       # fetch everything + rewrite assets/art-data.js
+  node tools/fetch-art.js --dry                 # print the table only, no downloads
+  node tools/fetch-art.js --only=deity:kali,deity:tara   # patch single entries, keep the rest
+  ```
+
+  Re-run it only when the figure list changes, and check the licence column
+  before committing. The downloaded images and `assets/art-data.js` are
+  committed so the site needs no network access for pictures.
 
 ## Encyclopedia (595 records, 13 collections)
 
@@ -122,7 +212,8 @@ entries.
   (open · mixed · caution · closed). Records that have no practice guidance in
   the source data (most hymns, glossary terms and sources, several texts) show
   no practice badge rather than an invented one.
-- **Record page** (`#/record/<kind>/<id>`): hero with accent plate, the
+- **Record page** (`#/record/<kind>/<id>`): hero with accent plate (the
+  credited artwork for deities that have one, otherwise the glyph plate), the
   original-language line, evidence + practice explanations, about /
   traditional associations, edition details and a chapter guide for the two
   examined books, practice & safety callout, evidence & source, related
@@ -230,3 +321,8 @@ source of truth.
   kept distinct on every encyclopedia record.
 - Uploaded PDF scans and the Atlas extract stay out of the repository
   (`.gitignore` excludes `*.pdf` and `uploads/`).
+- Artwork belongs to its makers: every file under `assets/img/art/` is a
+  Wikimedia Commons image under a free licence (public domain, CC0, CC BY or
+  CC BY-SA), stored locally with its author, licence and source page shown
+  beside it. Replace or remove an image only together with its
+  `assets/art-data.js` entry.
