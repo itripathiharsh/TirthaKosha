@@ -11,11 +11,11 @@ every entry (with a full, source-labelled study sheet of the Mātaṅgī sādhan
 and a **Library assistant** that answers questions from the bundled data with
 no AI model.
 
-The site was renamed from *Devi Knowledge Portal* to **TirthaKosha**. The
-Cloudflare project is now named `tirthakosha` (the local folder keeps its
-historical name); browser storage keys still start with `dkp-`
-(`dkp-lang-v1`, `dkp-saved-v1`, `dkp-saved-atlas-v1`, `dkp-theme-v1`) so saved
-study lists keep working.
+The site was renamed from *Devi Knowledge Portal* to **TirthaKosha**. It is
+published as the Cloudflare Pages project `tirthakosha` at
+<https://tirthakosha.pages.dev> (the local folder keeps its historical name);
+browser storage keys still start with `dkp-` (`dkp-lang-v1`, `dkp-saved-v1`,
+`dkp-saved-atlas-v1`, `dkp-theme-v1`) so saved study lists keep working.
 
 ## Files
 
@@ -49,11 +49,12 @@ of this folder are the repository root).
   manually* → drag this whole `devi-knowledge-portal` folder. It serves
   `index.html` at the root.
 - **Any other static host:** upload the folder as-is.
-- **Cloudflare (static assets, project `tirthakosha`):** the folder includes
-  `wrangler.jsonc` (assets-only project named `tirthakosha`, no build step).
-  Run `npx wrangler login` once, then `npx wrangler deploy` from inside this
-  folder to publish to `https://tirthakosha.<your-workers-subdomain>.workers.dev`.
-  `.assetsignore` keeps the README, `tools/` and config files out of the upload.
+- **Cloudflare Pages (project `tirthakosha`, <https://tirthakosha.pages.dev>):**
+  only `index.html` and `assets/` are the site. Copy those two into an empty
+  folder, then run `npx wrangler login` once and
+  `npx wrangler pages deploy <that-folder> --project-name tirthakosha --branch main`.
+  Do not deploy this repo folder directly — a Pages upload includes every file
+  in the folder, so `README.md` and `tools/` would become public.
 
 ## What is in the data
 
