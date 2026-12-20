@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Devi Knowledge Portal — A bilingual Devi &amp; Tantra learning library</title>
+  <meta name="description" content="A bilingual study portal for the ten Mahāvidyās, Devi texts, Tantras, stotras and Purāṇa sources — with English explanations, original-language links and safe beginner guidance.">
+  <meta name="theme-color" content="#0a0812">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230a0812'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23e8b35c' stroke-width='2'/%3E%3Cpath d='M32 14 46 44H18Z' fill='none' stroke='%23e8b35c' stroke-width='2'/%3E%3Cpath d='M32 50 18 20h28Z' fill='none' stroke='%23e08fa8' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23f3d49a'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <!-- ambient cursor light -->
+  <div class="cursor-light" id="cursorLight" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand" href="#/" aria-label="Devi Knowledge Portal — home" data-i18n-aria="brand.homeAria">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none">
+            <circle cx="24" cy="24" r="22" stroke="currentColor" stroke-width="1.1" opacity=".55"/>
+            <circle cx="24" cy="24" r="16.5" stroke="currentColor" stroke-width=".9" opacity=".35" stroke-dasharray="1.5 3"/>
+            <path d="M24 6.5 39 34H9Z" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M24 41.5 9 14h30Z" stroke="currentColor" stroke-width="1.2"/>
+            <circle cx="24" cy="24" r="2.4" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Devi Knowledge Portal</span>
+          <span class="brand-sub" data-i18n="brand.sub">A bilingual Devi &amp; Tantra library</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Primary" data-i18n-aria="nav.primaryAria">
+        <a href="#/" data-nav="home"><span data-i18n="nav.library">Library</span></a>
+        <a href="#/mahas" data-nav="mahas"><span data-i18n="nav.mahas">Ten Mahāvidyās</span></a>
+        <a href="#/guide" data-nav="guide"><span data-i18n="nav.guide">Study guide</span></a>
+        <a href="#/saved" data-nav="saved" class="nav-saved"><span data-i18n="nav.saved">Study list</span> <span class="nav-badge" id="savedNavCount" hidden>0</span></a>
+      </nav>
+
+      <button class="search-trigger" id="searchTrigger" type="button" aria-label="Search the library" data-i18n-aria="search.aria" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+        <span class="search-trigger-label" data-i18n="search.trigger">Search</span>
+        <kbd id="searchKbd" aria-hidden="true">⌘K</kbd>
+      </button>
+
+      <!-- language switcher -->
+      <div class="lang" id="langWrap">
+        <button class="lang-btn" id="langBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="langMenu" aria-label="Change language" data-i18n-aria="lang.buttonAria">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3Z"/></svg>
+          <span class="lang-btn-code" id="langBtnCode" lang="en">EN</span>
+          <span class="lang-btn-caret" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+        </button>
+        <div class="lang-menu" id="langMenu" role="menu" aria-label="Choose a language" data-i18n-aria="lang.menuAria" hidden></div>
+      </div>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Toggle menu" data-i18n-aria="nav.menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ================= HOME ================= -->
+    <section id="view-home" class="view" hidden>
+
+      <!-- HERO -->
+      <div class="hero" id="hero">
+        <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
+        <div class="hero-glow hero-glow-a" aria-hidden="true"></div>
+        <div class="hero-glow hero-glow-b" aria-hidden="true"></div>
+
+        <div class="hero-inner">
+          <div class="hero-copy">
+            <p class="kicker" data-hero="1" data-i18n="hero.kicker">A bilingual Devi &amp; Tantra learning library</p>
+            <h1 id="heroTitle" data-hero="2">
+              <span class="line" data-i18n="hero.line1">A quiet library</span>
+              <span class="line" data-i18n="hero.line2">for the <em>Ten</em></span>
+              <span class="line" data-i18n="hero.line3"><em>Mahāvidyās</em>.</span>
+            </h1>
+            <p class="lead" data-hero="3" data-i18n="hero.lead">Explore a goddess or sacred text, open a dedicated study page, compare English explanations with original-language source links, discover books and stotras, understand traditional phala-śruti, and follow safe beginner devotional guidance.</p>
+            <div class="hero-actions" data-hero="4">
+              <a class="btn btn-gold btn-lg" href="#wheel" data-anchor="wheel">
+                <span data-i18n="hero.explore">Explore the wheel</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+              </a>
+              <a class="btn btn-lg btn-ghost" href="#library" data-anchor="library" data-i18n="hero.browse">Browse the library</a>
+            </div>
+            <dl class="stats" id="heroStats" data-hero="5">
+              <div><dd data-count-to="10" data-stat="mahas">10</dd><dt data-i18n="stats.mahas">Mahāvidyās</dt></div>
+              <div><dd data-count-to="11" data-stat="entries">11</dd><dt data-i18n="stats.entries">Curated entries</dt></div>
+              <div><dd data-count-to="24" data-stat="books">24</dd><dt data-i18n="stats.books">Books &amp; editions</dt></div>
+              <div><dd data-count-to="98" data-stat="stotras">98</dd><dt data-i18n="stats.stotras">Stotra &amp; text links</dt></div>
+            </dl>
+          </div>
+
+          <div class="hero-art" data-hero="3" aria-hidden="true">
+            <div class="hero-mandala" id="heroMandala"></div>
+            <span class="glyph glyph-a">ॐ</span>
+            <span class="glyph glyph-b">श्री</span>
+            <span class="glyph glyph-c">ह्रीं</span>
+          </div>
+        </div>
+
+        <a class="scroll-cue" href="#wheel" data-anchor="wheel" aria-label="Scroll to the wheel" data-i18n-aria="hero.scrollAria">
+          <span class="scroll-cue-line"></span>
+          <span class="scroll-cue-text" data-i18n="hero.scroll">Scroll</span>
+        </a>
+      </div>
+
+      <!-- WHEEL -->
+      <section class="wheel-section" id="wheel" aria-labelledby="wheelHeading">
+        <div class="wrap">
+          <header class="section-head" data-reveal>
+            <p class="kicker" data-i18n="wheel.kicker">Interactive · The ten Mahāvidyās</p>
+            <h2 id="wheelHeading" data-i18n="wheel.h2">Turn the <em>wheel</em> of ten</h2>
+            <p class="section-sub" data-i18n="wheel.sub">Choose a goddess on the wheel and her study page opens below — overview, books and Tantras, stotras, meaning, practice and original-language sources.</p>
+          </header>
+
+          <div class="wheel-layout">
+            <div class="wheel-stage" id="wheelStage" data-reveal>
+              <div class="wheel-halo" aria-hidden="true"></div>
+              <svg class="wheel-svg" viewBox="0 0 560 560" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="wg" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#f6dfb0"/><stop offset=".5" stop-color="#e8b35c"/><stop offset="1" stop-color="#e08fa8"/>
+                  </linearGradient>
+                </defs>
+                <circle cx="280" cy="280" r="262" stroke="currentColor" stroke-width="1" opacity=".5"/>
+                <circle cx="280" cy="280" r="250" stroke="currentColor" stroke-width="1.2" opacity=".3" stroke-dasharray="1 7" stroke-linecap="round" class="spin-slow"/>
+                <circle cx="280" cy="280" r="176" stroke="currentColor" stroke-width="1" opacity=".45"/>
+                <circle cx="280" cy="280" r="164" stroke="currentColor" stroke-width=".9" opacity=".3" stroke-dasharray="2 6" class="spin-rev"/>
+                <circle cx="280" cy="280" r="118" stroke="currentColor" stroke-width="1" opacity=".55"/>
+                <g opacity=".8" stroke="url(#wg)" stroke-width="1.1">
+                  <path d="M280 104 L 428 360 L 132 360 Z"/>
+                  <path d="M280 456 L 428 200 L 132 200 Z"/>
+                </g>
+                <circle cx="280" cy="280" r="74" stroke="currentColor" stroke-width="1" opacity=".5"/>
+                <g opacity=".55" stroke="currentColor" stroke-width="1">
+                  <path d="M280 164 L 380 337 L 180 337 Z"/>
+                  <path d="M280 396 L 380 223 L 180 223 Z"/>
+                </g>
+                <circle cx="280" cy="280" r="36" fill="currentColor" opacity=".07"/>
+                <g id="wheelTicks" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".55"></g>
+              </svg>
+              <div class="wheel-ring" id="wheelRing" role="listbox" aria-label="Ten Mahāvidyās" data-i18n-aria="stats.mahas">
+                <!-- nodes injected -->
+              </div>
+              <div class="wheel-center" aria-hidden="true">
+                <span class="wheel-center-glyph" id="wheelCenterGlyph" lang="sa">क</span>
+                <span class="wheel-center-ring"></span>
+              </div>
+            </div>
+
+            <div class="wheel-panel" id="wheelPanel" data-reveal aria-live="polite">
+              <!-- injected -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LIBRARY -->
+      <section class="library-section" id="library" aria-labelledby="libraryHeading">
+        <div class="wrap">
+          <header class="section-head library-head" data-reveal>
+            <div>
+              <p class="kicker" data-i18n="lib.kicker">The catalogue</p>
+              <h2 id="libraryHeading" data-i18n="lib.h2">Browse the <em>library</em></h2>
+            </div>
+            <div class="library-search">
+              <button class="search-bar" id="searchOpen" type="button" aria-haspopup="dialog" aria-label="Open search" data-i18n-aria="lib.searchAria">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+                <span>Search Matangi, Kali, stotra, tantra, Purāṇa, benefits…</span>
+                <kbd aria-hidden="true">/</kbd>
+              </button>
+            </div>
+          </header>
+
+          <div class="filters-row" data-reveal>
+            <div class="filters" id="filters" role="group" aria-label="Filter catalogue" data-i18n-aria="lib.filtersAria">
+              <span class="filter-indicator" id="filterIndicator" aria-hidden="true"></span>
+              <button type="button" class="filter active" data-filter="all" aria-pressed="true"><span data-i18n="filter.all">All</span> <span class="count" data-count="all"></span></button>
+              <button type="button" class="filter" data-filter="mahavidya" aria-pressed="false"><span data-i18n="filter.mahavidya">Ten Mahāvidyās</span> <span class="count" data-count="mahavidya"></span></button>
+              <button type="button" class="filter" data-filter="stotra" aria-pressed="false"><span data-i18n="filter.stotra">Stotras</span> <span class="count" data-count="stotra"></span></button>
+              <button type="button" class="filter" data-filter="saved" aria-pressed="false"><span data-i18n="filter.saved">My study list</span> <span class="count" data-count="saved"></span></button>
+            </div>
+            <p class="result-count" id="resultCount" role="status" aria-live="polite"></p>
+          </div>
+
+          <div class="grid" id="cards"></div>
+
+          <div class="empty" id="empty" hidden>
+            <span class="empty-mark" aria-hidden="true">ॐ</span>
+            <h3 data-i18n="empty.title">No exact catalogue match</h3>
+            <p id="emptyText">Try alternate spellings, or search the Sanskrit research library below.</p>
+            <button class="btn" type="button" id="emptyReset" data-i18n="empty.reset">Show all entries</button>
+          </div>
+
+          <!-- Ask while studying -->
+          <div class="ask-band" data-reveal>
+            <div class="ask-band-copy">
+              <p class="kicker" data-i18n="ask.kicker">Ask while studying</p>
+              <h3 data-i18n="ask.h3">Prepare a question about a topic</h3>
+              <p data-i18n="ask.p">Choose a card to open its complete study page. Use the question generator there to prepare a question about the text, chapter, mantra meaning or stotra — or start with the general prompt beside this.</p>
+              <div class="ask-band-lib">
+                <span class="ask-lib-label" data-i18n="ask.libLabel">Research library</span>
+                <div class="ask-lib-links" id="libraryLinks"></div>
+              </div>
+            </div>
+            <div class="ask-band-box">
+              <textarea id="prompt" rows="6" spellcheck="false" aria-label="General study question" data-i18n-aria="ask.promptAria">Explain the selected Devi or text in simple English, then give deeper Sanskrit and philosophical explanations. Distinguish the primary source from commentary and modern scholarship. Include edition and page references, traditional benefits versus evidence, and safety considerations.</textarea>
+              <div class="ask-band-actions">
+                <button class="btn btn-gold" id="copyPrompt" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg>
+                  <span data-i18n="ask.copy">Copy question</span>
+                </button>
+                <span class="copy-status" id="promptStatus" aria-live="polite"></span>
+                <span class="small" data-i18n="ask.note">Search covers the curated entries on this site; it does not search every page of every online book.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Guide teaser -->
+          <a class="guide-teaser" href="#/guide" data-reveal>
+            <div>
+              <p class="kicker" data-i18n="teaser.kicker">New here?</p>
+              <h3 data-i18n="teaser.h3">How to read a study page</h3>
+              <p data-i18n="teaser.p">A five-minute orientation: where to start, how source labels work, claims versus evidence, and safe beginner practice.</p>
+            </div>
+            <span class="guide-teaser-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+          </a>
+        </div>
+      </section>
+    </section>
+
+    <!-- ================= DETAIL ================= -->
+    <section id="view-detail" class="view" hidden></section>
+
+    <!-- ================= GUIDE ================= -->
+    <section id="view-guide" class="view" hidden></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="currentColor" stroke-width="1.1" opacity=".6"/><path d="M24 6.5 39 34H9Z" stroke="currentColor" stroke-width="1.2"/><path d="M24 41.5 9 14h30Z" stroke="currentColor" stroke-width="1.2"/><circle cx="24" cy="24" r="2.4" fill="currentColor"/></svg>
+      </div>
+      <p class="footer-note" data-i18n="footer.note">Curated learning resource. Texts, translations and ritual instructions vary by recension and lineage. This site does not claim to contain every book or a complete translation of every Tantra.</p>
+      <p class="footer-meta">Devi Knowledge Portal · <span id="footerYear"></span> · <a href="https://sanskritdocuments.org/dashamahavidya" target="_blank" rel="noopener">Sanskrit Documents</a> · <a href="https://muktabodha.org/digital-library/" target="_blank" rel="noopener">Muktabodha</a></p>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" type="button" aria-label="Back to top" data-i18n-aria="top.aria">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+  </button>
+
+  <!-- SEARCH OVERLAY -->
+  <div class="search-overlay" id="searchOverlay" hidden>
+    <div class="search-backdrop" data-search-close></div>
+    <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search the library" data-i18n-aria="search.dialogAria">
+      <div class="search-field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+        <input id="searchInput" type="search" autocomplete="off" placeholder="Search Matangi, Kali, stotra, tantra, Purāṇa, benefits…" aria-label="Search" data-i18n-ph="search.placeholder" data-i18n-aria="search.aria">
+        <button class="search-close" type="button" data-search-close aria-label="Close search" data-i18n-aria="search.close">Esc</button>
+      </div>
+      <div class="search-results" id="searchResults" role="listbox" aria-label="Search results" data-i18n-aria="search.resultsAria"></div>
+      <div class="search-foot">
+        <span><kbd>↑</kbd><kbd>↓</kbd> <span data-i18n="search.navHint">navigate</span></span>
+        <span><kbd>Enter</kbd> <span data-i18n="search.enterHint">open</span></span>
+        <span><kbd>Esc</kbd> <span data-i18n="search.escHint">close</span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- LANGUAGE GATE (first visit) -->
+  <div class="lang-gate" id="langGate" hidden>
+    <div class="gate-backdrop" aria-hidden="true"></div>
+    <div class="gate-card" role="dialog" aria-modal="true" aria-labelledby="gateTitle" aria-describedby="gateSub">
+      <div class="gate-ornament" aria-hidden="true">
+        <span class="gate-om">ॐ</span>
+      </div>
+      <p class="gate-kicker" data-i18n="lang.current">Language</p>
+      <h2 id="gateTitle" data-i18n="gate.title">Choose your language</h2>
+      <p class="gate-alt" id="gateAlt" lang="hi">अपनी भाषा चुनें</p>
+      <p class="gate-sub" id="gateSub" data-i18n="gate.sub">You can switch any time from the header.</p>
+      <div class="gate-options" id="gateOptions" role="group"></div>
+      <div class="gate-foot">
+        <button class="gate-skip" id="gateSkip" type="button" data-i18n="gate.skip">Continue in English</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/i18n.js"></script>
+  <script src="assets/i18n-hi-content.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

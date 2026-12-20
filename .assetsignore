@@ -1,0 +1,7 @@
+# files that stay out of the Cloudflare upload (the site itself is index.html + assets/)
+README.md
+wrangler.jsonc
+.assetsignore
+.wrangler
+node_modules
+.git

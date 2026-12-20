@@ -1,0 +1,12 @@
+# local Cloudflare cache
+.wrangler/
+node_modules/
+
+# raw research uploads / private scans never belong in the public repo
+uploads/
+*.pdf
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+*.log
