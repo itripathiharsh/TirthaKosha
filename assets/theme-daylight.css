@@ -350,6 +350,91 @@ html[data-theme="daylight"] .rec-guide.tone-caution .rg-ico { color: var(--tone-
 html[data-theme="daylight"] .rec-guide.tone-closed .rg-ico { color: var(--tone-red-ink); background: rgb(var(--tone-red) / 0.1); }
 html[data-theme="daylight"] .rec-guide.tone-scholarly .rg-ico { background: rgb(var(--tone-blue) / 0.1); }
 
+/* ---- sādhana sheet (Mātaṅgī study page) ------------------------------------ */
+html[data-theme="daylight"] .w-sadhana { background: linear-gradient(158deg, #fffefb 0%, #faf5ea 100%); box-shadow: 0 22px 48px -36px rgba(84, 56, 20, 0.45); }
+html[data-theme="daylight"] .sad-kicker-ico,
+html[data-theme="daylight"] .sad-bico { background: linear-gradient(160deg, rgb(var(--gold-rgb) / 0.2) 0%, rgb(var(--gold-rgb) / 0.06) 100%); color: #8a5a14; border-color: rgb(var(--gold-rgb) / 0.42); }
+html[data-theme="daylight"] .sad-src-card { background: linear-gradient(160deg, rgb(var(--gold-rgb) / 0.14) 0%, rgb(var(--surface-rgb) / 0.86) 72%); box-shadow: 0 1px 0 #fff inset; }
+html[data-theme="daylight"] .sad-src-card:hover { background: #fffdf8; }
+html[data-theme="daylight"] .sad-src-link { color: #2a1c0c; }
+html[data-theme="daylight"] .sad-src-open { color: #8a5a14; }
+html[data-theme="daylight"] .sad-lead { background: linear-gradient(160deg, rgb(var(--tone-rose) / 0.12) 0%, rgb(var(--surface-rgb) / 0.78) 78%); }
+html[data-theme="daylight"] .sad-lead-ico { background: rgb(var(--tone-rose) / 0.14); color: #9c3d5b; }
+html[data-theme="daylight"] .w-sadhana .sad-lead h3 { color: #2a1c0c; }
+html[data-theme="daylight"] .sad-toc { background: rgb(var(--tint-rgb) / 0.03); }
+html[data-theme="daylight"] .sad-toc-i { background: rgb(var(--surface-rgb) / 0.86); }
+html[data-theme="daylight"] .sad-toc-i:hover { background: #fffdf8; color: #2a1c0c; }
+html[data-theme="daylight"] .sad-toc-i b { color: #8a5a14; background: rgb(var(--gold-rgb) / 0.12); }
+html[data-theme="daylight"] .sad-card { background: linear-gradient(168deg, #fffefb 0%, #faf5ea 100%); box-shadow: 0 12px 26px -24px rgba(84, 56, 20, 0.4); }
+html[data-theme="daylight"] .sad-card .sad-bhead-t h3,
+html[data-theme="daylight"] .sad-flow-b h4 { color: #2a1c0c; }
+html[data-theme="daylight"] .sad-p { color: #3a2f22; }
+html[data-theme="daylight"] .sad-points,
+html[data-theme="daylight"] .sad-group,
+html[data-theme="daylight"] .sad-ny,
+html[data-theme="daylight"] .sad-flow li,
+html[data-theme="daylight"] .sad-print { background: rgb(var(--tint-rgb) / 0.035); }
+html[data-theme="daylight"] .sad-chips li { background: rgb(var(--surface-rgb) / 0.92); color: #3a2f22; }
+html[data-theme="daylight"] .sad-chips li:hover { background: #fffdf8; }
+html[data-theme="daylight"] .sad-flow li:last-child { background: linear-gradient(160deg, rgb(var(--gold-rgb) / 0.1) 0%, rgb(var(--surface-rgb) / 0.86) 76%); }
+html[data-theme="daylight"] .sad-flow-n { color: #8a5a14; background: rgb(var(--gold-rgb) / 0.12); }
+html[data-theme="daylight"] .sad-verse { background: linear-gradient(160deg, rgb(var(--gold-rgb) / 0.11) 0%, rgb(var(--surface-rgb) / 0.85) 76%); }
+html[data-theme="daylight"] .sad-verse-label,
+html[data-theme="daylight"] .sad-print-tag { color: #8a5a14; }
+html[data-theme="daylight"] .sad-deva { color: #1f1609; }
+html[data-theme="daylight"] .sad-iast { color: #4a3a24; }
+html[data-theme="daylight"] .sad-kv > div { background: rgb(var(--surface-rgb) / 0.86); }
+html[data-theme="daylight"] .sad-kv > div:last-child { background: linear-gradient(160deg, rgb(var(--gold-rgb) / 0.1) 0%, rgb(var(--surface-rgb) / 0.86) 76%); }
+html[data-theme="daylight"] .sad-kv dt { color: #8a5a14; }
+html[data-theme="daylight"] .sad-kv dd { color: #2f2416; }
+html[data-theme="daylight"] .sad-print blockquote p { color: #3a2f22; }
+html[data-theme="daylight"] .sad-mantra { background: linear-gradient(155deg, rgb(var(--gold-rgb) / 0.18) 0%, rgb(var(--gold-rgb) / 0.05) 46%, rgb(var(--surface-rgb) / 0.9) 100%); box-shadow: 0 1px 0 #fff inset; }
+html[data-theme="daylight"] .sad-mantra::before { opacity: 0.14; }
+html[data-theme="daylight"] .sad-tag { color: #8a5a14; background: rgb(var(--gold-rgb) / 0.12); }
+html[data-theme="daylight"] .sad-ny-iast { color: #6b5a44; }
+html[data-theme="daylight"] .sad-left-list li { background: rgb(var(--tone-red) / 0.07); color: #3a2f22; }
+html[data-theme="daylight"] .sad-note { background: rgb(var(--gold-rgb) / 0.08); color: #5a4a36; }
+html[data-theme="daylight"] .sad-note b { color: #8a5a14; }
+html[data-theme="daylight"] .sad-k-note { background: linear-gradient(168deg, rgb(var(--tone-red) / 0.08) 0%, rgb(var(--surface-rgb) / 0.86) 100%); }
+html[data-theme="daylight"] .sad-k-dhyana .sad-bico { background: rgb(var(--tone-rose) / 0.14); color: #9c3d5b; border-color: rgb(var(--tone-rose) / 0.4); }
+html[data-theme="daylight"] .sad-k-note .sad-bico { background: rgb(var(--tone-red) / 0.12); color: #a8432c; border-color: rgb(var(--tone-red) / 0.36); }
+html[data-theme="daylight"] .sad-k-nyasa .sad-bico { background: rgb(var(--tone-lav) / 0.14); color: #5b3fa6; border-color: rgb(var(--tone-lav) / 0.4); }
+html[data-theme="daylight"] .sad-foot { color: #6b5f50; }
+
+/* ---- library assistant: paper bubbles on a warm sheet ---------------------- */
+html[data-theme="daylight"] .as-launcher { box-shadow: 0 16px 30px -14px rgba(84, 56, 20, 0.55), 0 1px 0 rgba(255, 255, 255, 0.5) inset; }
+html[data-theme="daylight"] .as-launcher:hover { box-shadow: 0 22px 36px -14px rgba(84, 56, 20, 0.6), 0 0 0 1px rgb(var(--gold-rgb) / 0.3), 0 0 26px -8px rgb(var(--gold-rgb) / 0.55); }
+html[data-theme="daylight"] .as-panel {
+  background: radial-gradient(420px 300px at 100% 0%, rgb(var(--gold-rgb) / 0.11), transparent 70%), #fffdf9;
+  box-shadow: -34px 0 80px -42px rgba(60, 38, 12, 0.55), -1px 0 0 rgb(var(--gold-rgb) / 0.12);
+}
+html[data-theme="daylight"] .as-head { background: linear-gradient(180deg, rgb(var(--gold-rgb) / 0.1) 0%, transparent 100%); }
+html[data-theme="daylight"] .as-mark, html[data-theme="daylight"] .as-avatar { color: #8a5a14; }
+html[data-theme="daylight"] .as-iconbtn { background: rgb(var(--surface-rgb) / 0.92); box-shadow: 0 1px 0 #fff inset; }
+html[data-theme="daylight"] .as-bubble { background: linear-gradient(168deg, #fffefb 0%, #faf5ea 100%); box-shadow: 0 1px 0 #fff inset, 0 8px 18px -18px rgba(84, 56, 20, 0.4); }
+html[data-theme="daylight"] .as-msg-intro .as-bubble { border-color: rgb(var(--gold-rgb) / 0.32); background: linear-gradient(160deg, rgb(var(--gold-rgb) / 0.13) 0%, #fffdf8 78%); }
+html[data-theme="daylight"] .as-msg-user .as-bubble { background: linear-gradient(150deg, rgb(var(--gold-rgb) / 0.22) 0%, rgb(var(--gold-rgb) / 0.09) 100%); color: #2a1c0c; }
+html[data-theme="daylight"] .as-warn { background: rgb(var(--tone-rose) / 0.09); }
+html[data-theme="daylight"] .as-bubble .as-note { background: rgb(var(--gold-rgb) / 0.08); color: #5a4a36; }
+html[data-theme="daylight"] .as-badge { background: rgb(var(--tint-rgb) / 0.035); }
+html[data-theme="daylight"] .as-badge.tone-verified, html[data-theme="daylight"] .as-badge.tone-open { background: rgb(var(--tone-green) / 0.1); }
+html[data-theme="daylight"] .as-badge.tone-scholarly { background: rgb(var(--tone-blue) / 0.1); }
+html[data-theme="daylight"] .as-badge.tone-limited, html[data-theme="daylight"] .as-badge.tone-mixed { background: rgb(var(--gold-rgb) / 0.1); }
+html[data-theme="daylight"] .as-badge.tone-tradition { background: rgb(var(--tone-rose) / 0.1); }
+html[data-theme="daylight"] .as-badge.tone-lead { background: rgb(var(--tone-lav) / 0.1); }
+html[data-theme="daylight"] .as-badge.tone-caution { background: rgb(var(--tone-caution) / 0.1); }
+html[data-theme="daylight"] .as-badge.tone-closed { background: rgb(var(--tone-red) / 0.1); }
+html[data-theme="daylight"] .as-link { background: #fffefb; box-shadow: 0 1px 0 #fff inset; }
+html[data-theme="daylight"] .as-link:hover { background: #fffdf8; }
+html[data-theme="daylight"] .as-link-label { color: #2a1c0c; }
+html[data-theme="daylight"] .as-link-sheet { background: linear-gradient(150deg, rgb(var(--gold-rgb) / 0.15) 0%, #fffdf8 82%); }
+html[data-theme="daylight"] .as-action { color: #8a5a14; background: rgb(var(--gold-rgb) / 0.1); }
+html[data-theme="daylight"] .as-action:hover { background: rgb(var(--gold-rgb) / 0.18); }
+html[data-theme="daylight"] .as-chip { background: #fffefb; color: #3a2f22; }
+html[data-theme="daylight"] .as-chip:hover { background: #fffdf8; color: #2a1c0c; }
+html[data-theme="daylight"] .as-field { background: #fffefb; box-shadow: 0 1px 0 #fff inset, 0 6px 16px -14px rgba(84, 56, 20, 0.45); }
+html[data-theme="daylight"] .as-send { box-shadow: 0 8px 16px -10px rgba(84, 56, 20, 0.6); }
+
 /* ---- print: always on white ------------------------------------------------- */
 @media print {
   html[data-theme="daylight"] body { background: #fff; color: #111; }

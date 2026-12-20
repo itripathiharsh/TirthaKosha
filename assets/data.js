@@ -611,6 +611,330 @@ window.DEVI_DATA = {
      "https://stotranidhi.com/en/sri-matangi-sahasranama-stotram-in-english/?noamp=mobile"
     ]
    ],
+   "sadhana": {
+    "source": "Matangi Devi (matangidevi.wordpress.com), “Matangi Devi Mantra Sadhana Meditation”, 13 February 2023",
+    "sourceShort": "matangidevi.wordpress.com",
+    "sourceUrl": "https://matangidevi.wordpress.com/2023/02/13/matangi-devi-mantra-sadhana-meditation/",
+    "leadTitle": "How to read this sheet",
+    "lead": "This sheet gathers every step and list the post sets out, in the order it gives them, so the whole can be studied in one place. It is a web lead, not a checked edition: the blog cites no sources, sells yantras and rosaries, and conflicts with this library’s safety guidance. Coercive rites it mentions are left out. Bīja-mantras and nyāsa are normally received through dīkṣā from a qualified teacher — read this as study material, not as instruction to practise.",
+    "tocTitle": "On this sheet",
+    "blocks": [
+     {
+      "id": "prayog",
+      "kind": "text",
+      "icon": "sit",
+      "title": "The prayog (practice)",
+      "sub": "Who may take it up, and the one discipline the post insists on.",
+      "paras": [
+       "The post opens its practice section by saying that both women and men may take up this sādhana.",
+       "Its one firm rule is steadiness: sit in one place and stay seated until the full count of repetitions is complete.",
+       "It also says that women should pause the practice during their monthly periods and resume when the period is over."
+      ],
+      "points": [
+       "The blog states in another post that sādhana of this kind calls for proper dīkṣā from an able teacher, while simpler devotional worship can still receive the Goddess’s blessings.",
+       "The page gives no number of repetitions, no fixed day and no duration for the practice it describes."
+      ]
+     },
+     {
+      "id": "materials",
+      "kind": "chips",
+      "icon": "offer",
+      "title": "Material for the worship",
+      "sub": "The post’s full list, grouped by what each item is for. Where an English word would be ambiguous, the post’s own term is kept with a short gloss.",
+      "groups": [
+       {
+        "label": "Offerings & food",
+        "items": [
+         "Saffron (kesar)",
+         "Rice (akṣata)",
+         "Pan (pān leaf)",
+         "Supari (betel nut)",
+         "Fruits",
+         "Flowers",
+         "Lotus",
+         "Milk",
+         "Batashe (sweet puffs)",
+         "Jaggery (gur)",
+         "Panchamrit (pañcāmṛta)",
+         "Sweets"
+        ]
+       },
+       {
+        "label": "Substances, grains & water",
+        "items": [
+         "Roli (turmeric powder for tilak)",
+         "Sindoor (sindūra)",
+         "Cloves (lauṅg)",
+         "Coriander (dhaniyā)",
+         "Cardamom (ilāyatrī)",
+         "Sandalwood (candana)",
+         "Perfume (itra)",
+         "Kheel (puffed rice)",
+         "Wheat",
+         "Five gems (pañcaratna)",
+         "Gangajal (Gaṅgā water)",
+         "Coconut"
+        ]
+       },
+       {
+        "label": "Puja requisites",
+        "items": [
+         "Incense (dhūpa)",
+         "Kalash (kalaśa urn)",
+         "White cloth",
+         "Red cloth",
+         "Coins",
+         "Silver coin"
+        ]
+       },
+       {
+        "label": "Yantras, rosary & murti",
+        "items": [
+         "Kuber Yantra",
+         "Shri Yantra",
+         "Matangi Yantra",
+         "Rosary (mālā)",
+         "Picture or idol of Lakshmi–Ganesha"
+        ]
+       }
+      ],
+      "note": "No item from the post’s list is left out; the words in brackets are short explanatory glosses, not extra items. The red cloth is the one used when the seat is set up below."
+     },
+     {
+      "id": "place",
+      "kind": "text",
+      "icon": "place",
+      "title": "Place to worship",
+      "sub": "Where the post asks you to sit — and how to prepare the spot.",
+      "paras": [
+       "The post picks an unusual place: the spot at home where money or a safe is kept. On the day of worship that corner is cleansed and sprinkled with Gangajal.",
+       "A rangoli in colours and flowers is drawn there, and the wooden platform is placed on it."
+      ],
+      "points": [
+       "Bathe in the evening and wear new clothes before you sit.",
+       "The post does not name a separate puja room or a temple; the seat is set where the family keeps its wealth."
+      ]
+     },
+     {
+      "id": "order",
+      "kind": "flow",
+      "icon": "recite",
+      "title": "Setting up the seat",
+      "sub": "The order the post gives, from the bare platform to the last preliminary rite before japa.",
+      "steps": [
+       {
+        "t": "Spread the red cloth",
+        "d": "Lay the red cloth on a wooden platform and set it on the rangoli."
+       },
+       {
+        "t": "Install Lakshmi–Ganesha",
+        "d": "Place the picture or idol of Lakshmi and Ganesha on the platform."
+       },
+       {
+        "t": "Sit facing east or north",
+        "d": "Take your seat with the platform in front of you, facing east or north."
+       },
+       {
+        "t": "Sprinkle Gangajal",
+        "d": "Chant the mantra and sprinkle Gangajal on yourself and on the puja materials."
+       },
+       {
+        "t": "Purify with the pavitrīkaraṇa verse",
+        "d": "Recite “Oṃ apavitraḥ pavitro vā…” to purify yourself before starting."
+       },
+       {
+        "t": "State the saṅkalpa",
+        "d": "Declare the land (Jambudvīpa, Bhāratavarṣa) and the age (Kaliyuga), then the day and your gotra, and the purpose of the sādhana."
+       },
+       {
+        "t": "Worship Ganapati and invoke the deities",
+        "d": "Worship Ganesha first, then invoke all the gods into the kalash filled with rice, flowers and Gangajal."
+       },
+       {
+        "t": "Worship Lakshmi, hold the lotus",
+        "d": "Worship Lakshmi with the Śrī Yantra and a silver coin; then hold a lotus and bring the Goddess to mind."
+       },
+       {
+        "t": "Dismiss obstructing spirits, then nyāsa, japa and dhyāna",
+        "d": "Recite “Apasarpantu te bhūtā…” to send away spirits that would hinder the rite, then continue with the nyāsa, the mantra and the dhyāna shown below."
+       }
+      ],
+      "verse": {
+       "label": "The guard verse (as printed, spelling normalised)",
+       "deva": [
+        "अपसर्पन्तु ते भूता ये भूता भूतले स्थिताः ।",
+        "ये भूता विघ्नकर्तारस्ते नश्यन्तु शिवाज्ञया ॥"
+       ],
+       "iast": [
+        "Apasarpantu te bhūtā ye bhūtā bhūtale sthitāḥ |",
+        "ye bhūtā vighnakartāras te naśyantu śivājñayā ||"
+       ]
+      }
+     },
+     {
+      "id": "viniyog",
+      "kind": "viniyog",
+      "icon": "tag",
+      "title": "Viniyog",
+      "sub": "The mantra’s formal dedication, printed in romanised form by the post. Below it, the same statement broken into its parts.",
+      "lines": [
+       "Asyasri Matangi Maha Mantrasya",
+       "Dakshinamurti Rishi",
+       "Veerat Chand",
+       "Sri Matangi Devta, Hreem Beejam",
+       "Hum shakti, Klim keelakam",
+       "Sri Matangi devi mamabhistsidhayarthe jape Viniyogah"
+      ],
+      "rows": [
+       {
+        "k": "Ṛṣi",
+        "v": "Dakṣiṇāmūrti"
+       },
+       {
+        "k": "Chandas",
+        "v": "Vīrat (as printed)"
+       },
+       {
+        "k": "Devatā",
+        "v": "Śrī Mātaṅgī"
+       },
+       {
+        "k": "Bīja",
+        "v": "Hrīṃ"
+       },
+       {
+        "k": "Śakti",
+        "v": "Hūṃ"
+       },
+       {
+        "k": "Kīlaka",
+        "v": "Klīṃ"
+       },
+       {
+        "k": "Viniyoga",
+        "v": "Śrī Mātaṅgī-devī mama abhīṣṭa-siddhyarthe jape viniyogaḥ — “for the success of my heart’s aim, I employ this in japa.”"
+       }
+      ],
+      "note": "The post prints these in plain English letters with no diacritics; the spellings above are lightly normalised (Dakshinamurti → Dakṣiṇāmūrti, Hreem → Hrīṃ) so the terms can be recognised across the rest of the library."
+     },
+     {
+      "id": "mantra",
+      "kind": "mantra",
+      "icon": "recite",
+      "title": "Matangi Devi mantra",
+      "sub": "The single line the post gives for japa, shown in Devanagari with standard IAST transliteration.",
+      "deva": "ॐ ह्रीं क्लीं हूं मातंगै फट् स्वाहा",
+      "iast": "Oṃ hrīṃ klīṃ hūṃ mātaṅgai phaṭ svāhā",
+      "note": "The post gives no japa count, no duration and no puraścaraṇa rule for this mantra, and this library does not supply what the source leaves out. The line contains bīja syllables (hrīṃ, klīṃ, hūṃ); such mantras are normally received through dīkṣā from a qualified teacher before japa is undertaken."
+     },
+     {
+      "id": "nyasa",
+      "kind": "nyasa",
+      "icon": "lock",
+      "title": "Nyasa (normalised)",
+      "sub": "The two short nyāsa sets the post prints — touching the fingers, then the body — with the romanised spellings normalised as above.",
+      "groups": [
+       {
+        "label": "Kara-nyāsa · hands and fingers",
+        "items": [
+         {
+          "deva": "ह्रां अङ्गुष्ठाभ्यां नमः",
+          "iast": "hrāṃ aṅguṣṭhābhyāṃ namaḥ"
+         },
+         {
+          "deva": "ह्रीं तर्जनीभ्यां स्वाहा",
+          "iast": "hrīṃ tarjanībhyāṃ svāhā"
+         },
+         {
+          "deva": "ह्रूं मध्यमाभ्यां वषट्",
+          "iast": "hrūṃ madhyamābhyāṃ vaṣaṭ"
+         },
+         {
+          "deva": "ह्रैं अनामिकाभ्यां नमः",
+          "iast": "hrāim anāmikābhyāṃ namaḥ"
+         },
+         {
+          "deva": "ह्रौं कनिष्ठिकाभ्यां वौषट्",
+          "iast": "hrauṃ kaniṣṭhikābhyāṃ vauṣaṭ"
+         },
+         {
+          "deva": "ह्राः करतलकरपृष्ठाभ्यां फट्",
+          "iast": "hrāḥ karatalakarapṛṣṭhābhyāṃ phaṭ"
+         }
+        ]
+       },
+       {
+        "label": "Aṅga-nyāsa · the body",
+        "items": [
+         {
+          "deva": "ह्रां हृदयाय नमः",
+          "iast": "hrāṃ hṛdayāya namaḥ"
+         },
+         {
+          "deva": "ह्रीं शिरसे स्वाहा",
+          "iast": "hrīṃ śirase svāhā"
+         },
+         {
+          "deva": "ह्रूं शिखायै वषट्",
+          "iast": "hrūṃ śikhāyai vaṣaṭ"
+         },
+         {
+          "deva": "ह्रैं कवचाय हुं",
+          "iast": "hrāim kavacāya huṃ"
+         },
+         {
+          "deva": "ह्रौं नेत्रत्रयाय वौषट्",
+          "iast": "hrauṃ netratrayāya vauṣaṭ"
+         },
+         {
+          "deva": "ह्राः अस्त्राय फट्",
+          "iast": "hrāḥ astrāya phaṭ"
+         }
+        ]
+       }
+      ],
+      "note": "The post’s longer “Nyas” line attaches this nyāsa to vaśīkaraṇa (subduing another’s will). That aim is coercive, conflicts with this library’s safety guidance, and is left out; only the two nyāsa sets are shown, as study text. Nyāsa is normally taught in person after dīkṣā."
+     },
+     {
+      "id": "dhyana",
+      "kind": "dhyana",
+      "icon": "reflect",
+      "title": "Meditation (dhyāna)",
+      "sub": "A verse for visualising the Goddess, taken from a checked text rather than the post’s garbled transliteration.",
+      "deva": [
+       "श्यामाङ्गीं शशिशेखरां त्रिनयनां वेदैः करैर्बिभ्रतीं",
+       "पाशं खेटमथाङ्कुशं दृढमसिं नाशाय भक्तद्विषाम् ।",
+       "रत्नालङ्करणप्रभोज्वलतनुं भास्वत्किरीटां शुभां",
+       "माताङ्गीं मनसा स्मरामि सदयां सर्वार्थसिद्धिप्रदाम् ॥ ४॥"
+      ],
+      "iast": [
+       "śyāmāṅgīṃ śaśiśekharāṃ trinayanāṃ vedaiḥ karair bibhratīṃ",
+       "pāśaṃ kheṭam athāṅkuśaṃ dṛḍham asiṃ nāśāya bhaktadviṣām |",
+       "ratnālaṅkaraṇaprabhojvalatanuṃ bhāsvatkirīṭāṃ śubhāṃ",
+       "mātāṅgīṃ manasā smarāmi sadayāṃ sarvārthasiddhipradām || 4 ||"
+      ],
+      "credit": "Śrī Mātaṅgī Dhyānam, verse 4 — Sanskrit Documents (proofread by PSA Easwaran)",
+      "url": "https://sanskritdocuments.org/doc_devii/mAtangIdhyAnam.html",
+      "urlLabel": "sanskritdocuments.org",
+      "note": "The post prints a romanised meditation verse with several words run together. For Mātaṅgī dhyāna, the verse in common use — the one the post’s own closing line follows — is verse 4 of the five-verse Śrī Mātaṅgī Dhyānam. Its proofread Devanagari and IAST are given above. Only this verse is quoted here; the full text is one click away."
+     },
+     {
+      "id": "left-out",
+      "kind": "note",
+      "icon": "ban",
+      "title": "What this sheet leaves out",
+      "sub": "The post says more than the steps above. These parts are not reproduced here.",
+      "items": [
+       "Shatkarma claims — the post lists “Shantikaran, Vashikaran, Uchatan, Videshan, Stambhan, Maran” (rites to control, harm or remove others) among the results of the practice. They are left out; this library does not present rites meant to harm or control anyone.",
+       "The long “Nyas” line that ties the nyāsa to vaśīkaraṇa — omitted for the same reason (see the nyāsa card above).",
+       "Promises of instant results — the post speaks of quick success, worldly pleasures and aṣṭasiddhis. These are devotional claims with no cited source; the library neither repeats nor endorses them.",
+       "Product links — the post links to yantras and rosaries for sale. This library does not link to shops; the yantra names above come from the post’s material list only.",
+       "Any claim to authority — the post cites no scripture, edition or teacher for the procedure, so none of it is presented here as a checked tradition."
+      ]
+     }
+    ],
+    "footer": "How the library weighs this post: a tradition-level web lead — uncited, sells yantras and rosaries, not to be followed as ritual instruction. For a routine you can safely begin today, use the first card on this tab and the stotras listed below."
+   },
    "safety": "Mātaṅgī sources include mantras and procedures that may be restricted to initiation or a specific lineage. This page gives source discovery and safe devotional study, not instructions for advanced ritual practice.",
    "note": "Book catalogue and text links are curated leads. We have not verified that every listed work is freely downloadable or that every online recension is identical.",
    "order": 9

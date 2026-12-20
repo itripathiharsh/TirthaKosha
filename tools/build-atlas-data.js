@@ -275,7 +275,7 @@ pushRec({
   practice: 'Do not follow ritual instructions from this post. Vashikaran, uchatan and maran rites are harmful practices; the site has no sources and sells yantras and malas.',
   practiceLevel: 'research-only', evidence: 'tradition-level-summary',
   sourceUrl: 'https://matangidevi.wordpress.com/2023/02/13/matangi-devi-mantra-sadhana-meditation/',
-  sourceNote: 'Commercial devotional blog; no citations; affiliate links to its own yantra and mala products; comments closed. Logged as a tradition-level lead only — nothing from it has been imported into the study pages.',
+  sourceNote: 'Commercial devotional blog; no citations; affiliate links to its own yantra and mala products; comments closed. Logged as a tradition-level lead only — its procedure is summarised critically on the Mātaṅgī study page (How to worship → sādhana sheet), with coercive rites and product links left out; nothing in it is treated as verified instruction.',
   status: 'Web lead · caution', parentId: '', relatedIds: ['matangi']
 });
 

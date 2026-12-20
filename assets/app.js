@@ -59,7 +59,7 @@
   /* t(key[, vars]) — interface string in the active language */
   function t(key, vars) { return tr(lang, key, vars); }
 
-  var ENTRY_TEXT_FIELDS = ['subtitle', 'intro', 'overview', 'benefits', 'practice', 'safety', 'note'];
+  var ENTRY_TEXT_FIELDS = ['subtitle', 'intro', 'overview', 'benefits', 'practice', 'safety', 'note', 'sadhana'];
   function contentPack() { return (I18N.content && I18N.content[lang]) || {}; }
   /* Entry with its study text overlaid by the active language pack.
      Names, Devanāgarī, book/stotra titles and links stay in the source data. */
@@ -285,6 +285,7 @@
     chevR: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg>',
     check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.6 4.6L19 7.5"/></svg>',
     book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5z"/></svg>',
+    search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>',
   };
 
   /* ---------------------------------------------------------------- mandala */
@@ -911,7 +912,8 @@
 
   function openSearch(prefill) {
     if (!overlay) return;
-    lastFocus = document.activeElement;
+    if (asOpen) { closeAssistant(false); lastFocus = $('#asLauncher'); }
+    else lastFocus = document.activeElement;
     overlay.hidden = false;
     if (overlayInput) {
       overlayInput.value = prefill != null ? prefill : state.query;
@@ -1272,6 +1274,115 @@
     }).join('') + '</ol>';
   }
 
+  /* ---- the optional long-form sādhana sheet (data: entry.sadhana) ----
+     One post's complete procedure, laid out block by block. Every sentence
+     comes from the entry's `sadhana` object (English in data.js, Hindi overlaid
+     from the language pack); the renderer only adds icons, numerals, anchors
+     and the copy button. Block kinds: text, chips, flow, viniyog, mantra,
+     nyasa, dhyana, note. */
+  function sadLines(arr) { return (arr || []).map(esc).join('<br>'); }
+
+  function sadBlockHead(b, i) {
+    var ico = WICON[b.icon] || WICON.recite;
+    return '<div class="sad-bhead">' +
+      '<span class="sad-bico" aria-hidden="true">' + ico + '</span>' +
+      '<div class="sad-bhead-t"><span class="sad-num">' + pad2(i + 1) + '</span>' +
+        '<h3>' + esc(b.title) + '</h3>' +
+        (b.sub ? '<p class="sad-bsub">' + esc(b.sub) + '</p>' : '') +
+      '</div>' +
+    '</div>';
+  }
+
+  function sadBlockBody(b) {
+    var h = '';
+    if (b.kind === 'text') {
+      h += (b.paras || []).map(function (p) { return '<p class="sad-p">' + esc(p) + '</p>'; }).join('');
+      if (b.points && b.points.length) {
+        h += '<div class="sad-points"><h4 class="sad-mini-h">' + esc(t('worship.sadhanaPoints')) + '</h4><ul>' +
+          b.points.map(function (p) { return '<li>' + WICON.check + '<span>' + esc(p) + '</span></li>'; }).join('') + '</ul></div>';
+      }
+    } else if (b.kind === 'chips') {
+      h += '<div class="sad-groups">' + (b.groups || []).map(function (g) {
+        return '<div class="sad-group"><h4 class="sad-mini-h">' + esc(g.label) + '<span class="sad-count">' + (g.items || []).length + '</span></h4>' +
+          '<ul class="sad-chips">' + (g.items || []).map(function (it) { return '<li>' + esc(it) + '</li>'; }).join('') + '</ul></div>';
+      }).join('') + '</div>';
+    } else if (b.kind === 'flow') {
+      h += '<ol class="sad-flow">' + (b.steps || []).map(function (s, i) {
+        return '<li><span class="sad-flow-n" aria-hidden="true">' + pad2(i + 1) + '</span><div class="sad-flow-b"><h4>' + esc(s.t) + '</h4><p>' + esc(s.d) + '</p></div></li>';
+      }).join('') + '</ol>';
+      if (b.verse) {
+        h += '<div class="sad-verse"><span class="sad-verse-label">' + esc(b.verse.label) + '</span>' +
+          '<p class="sad-deva" lang="sa">' + sadLines(b.verse.deva) + '</p>' +
+          '<p class="sad-iast" lang="sa-Latn">' + sadLines(b.verse.iast) + '</p></div>';
+      }
+    } else if (b.kind === 'viniyog') {
+      h += '<div class="sad-print"><span class="sad-print-tag">' + esc(t('worship.sadhanaPrinted')) + '</span>' +
+        '<blockquote><p lang="en">' + (b.lines || []).map(esc).join(';<br>') + '</p></blockquote></div>';
+      h += '<dl class="sad-kv">' + (b.rows || []).map(function (r) {
+        return '<div><dt>' + esc(r.k) + '</dt><dd>' + esc(r.v) + '</dd></div>';
+      }).join('') + '</dl>';
+    } else if (b.kind === 'mantra') {
+      h += '<div class="sad-mantra">' +
+        '<div class="sad-mrow"><span class="sad-tag">' + esc(t('worship.sadhanaDev')) + '</span><p class="sad-deva sad-deva-lg" lang="sa">' + esc(b.deva) + '</p></div>' +
+        '<div class="sad-mrow"><span class="sad-tag">IAST</span><p class="sad-iast" lang="sa-Latn">' + esc(b.iast) + '</p></div>' +
+        '<div class="sad-mfoot"><button class="btn sad-copy" type="button" data-copy-mantra="' + esc(b.deva + '\n' + b.iast) + '">' + ICON.copy + '<span>' + esc(t('worship.sadhanaCopy')) + '</span></button></div>' +
+      '</div>';
+    } else if (b.kind === 'nyasa') {
+      h += '<div class="sad-ny-grid">' + (b.groups || []).map(function (g) {
+        return '<div class="sad-ny"><h4 class="sad-mini-h">' + esc(g.label) + '</h4><ol class="sad-ny-list">' + (g.items || []).map(function (it) {
+          return '<li><span class="sad-ny-deva" lang="sa">' + esc(it.deva) + '</span><span class="sad-ny-iast" lang="sa-Latn">' + esc(it.iast) + '</span></li>';
+        }).join('') + '</ol></div>';
+      }).join('') + '</div>';
+    } else if (b.kind === 'dhyana') {
+      h += '<figure class="sad-verse sad-dhyana">' +
+        '<blockquote><p class="sad-deva" lang="sa">' + sadLines(b.deva) + '</p>' +
+        '<p class="sad-iast" lang="sa-Latn">' + sadLines(b.iast) + '</p></blockquote>' +
+        '<figcaption><span>' + esc(b.credit) + '</span><a href="' + esc(b.url) + '" target="_blank" rel="noopener">' + esc(b.urlLabel || '') + ' ' + ICON.ext + '</a></figcaption>' +
+      '</figure>';
+    } else if (b.kind === 'note') {
+      h += '<ul class="sad-left-list">' + (b.items || []).map(function (it) {
+        return '<li>' + WICON.ban + '<span>' + esc(it) + '</span></li>';
+      }).join('') + '</ul>';
+    }
+    if (b.note) h += '<p class="sad-note"><b>' + esc(t('worship.sadhanaNote')) + '</b>' + esc(b.note) + '</p>';
+    return h;
+  }
+
+  function sadhanaHTML(sad, e) {
+    if (!sad || !sad.blocks || !sad.blocks.length) return '';
+    var toc = sad.blocks.map(function (b, i) {
+      return '<button class="sad-toc-i" type="button" data-sad-jump="sad-' + esc(b.id) + '"><b>' + pad2(i + 1) + '</b><span>' + esc(b.title) + '</span></button>';
+    }).join('');
+    var blocks = sad.blocks.map(function (b, i) {
+      return '<section class="sad-card sad-k-' + esc(b.kind) + '" id="sad-' + esc(b.id) + '">' +
+        sadBlockHead(b, i) + '<div class="sad-bbody">' + sadBlockBody(b) + '</div></section>';
+    }).join('');
+    return '<div class="panel w-sadhana" id="wSadhana">' +
+      '<div class="sad-top">' +
+        '<div class="sad-top-main">' +
+          '<p class="sad-kicker"><span class="sad-kicker-ico" aria-hidden="true">' + WICON.recite + '</span>' + esc(t('worship.sadhanaKicker')) + '</p>' +
+          '<h2>' + esc(t('worship.sadhanaH', { name: e.name })) + '</h2>' +
+          '<p class="sub">' + esc(t('worship.sadhanaHSub')) + '</p>' +
+        '</div>' +
+        '<a class="sad-src-card" href="' + esc(sad.sourceUrl) + '" target="_blank" rel="noopener">' +
+          '<span class="sad-src-label">' + esc(t('worship.sadhanaSource')) + '</span>' +
+          '<span class="sad-src-link">' + (function () {
+            var d = String(sad.sourceShort || ''), k = d.indexOf('.');
+            return k > 0 && k < d.length - 1
+              ? esc(d.slice(0, k + 1)) + '<span class="sad-src-dom">' + esc(d.slice(k + 1)) + ICON.ext + '</span>'
+              : esc(d) + ICON.ext;
+          })() + '</span>' +
+          '<span class="sad-src-meta">' + esc(sad.source) + '</span>' +
+          '<span class="sad-src-open">' + esc(t('worship.sadhanaOpen')) + '</span>' +
+        '</a>' +
+      '</div>' +
+      '<div class="sad-lead"><span class="sad-lead-ico" aria-hidden="true">' + WICON.half + '</span><div><h3>' + esc(sad.leadTitle) + '</h3><p>' + esc(sad.lead) + '</p></div></div>' +
+      '<nav class="sad-toc" aria-label="' + esc(t('worship.sadhanaTocAria')) + '">' + toc + '</nav>' +
+      '<div class="sad-list">' + blocks + '</div>' +
+      (sad.footer ? '<p class="sad-foot">' + esc(sad.footer) + '</p>' : '') +
+    '</div>';
+  }
+
   function worshipPanelHTML(e, le, safetyCallout) {
     var practice = le.practice || [];
     var src = e.practice || [];
@@ -1331,6 +1442,7 @@
         worshipStepsHTML() +
         '<p class="w-src">' + esc(t('worship.stepsSrc')) + '</p>' +
       '</div>' +
+      sadhanaHTML(le.sadhana || e.sadhana, e) +
       '<div class="w-col">' +
         '<div class="panel w-measures">' +
           '<h2>' + esc(t('worship.measuresTitle')) + '</h2><p class="sub">' + esc(t('worship.measuresSub')) + '</p>' +
@@ -2231,6 +2343,14 @@
         enterEncy('');
         setNavActive('encyclopedia');
       }
+    } else if (id && id.indexOf('/') !== -1 && byId[id.split('/')[0]] && (id.split('/')[1] === 'sadhana' || AS_TABS.indexOf(id.split('/')[1]) !== -1)) {
+      // #/<entry>/<tab> — deep links from the assistant, e.g. #/matangi/sadhana, #/kali/practice
+      var dp = id.split('/'), de = byId[dp[0]], want = dp[1] === 'sadhana' ? 'practice' : dp[1];
+      enterDetail(de, true);
+      selectTab(want, true);
+      setNavActive('home');
+      document.title = t('meta.detailTitle', { name: de.name });
+      if (dp[1] === 'sadhana') setTimeout(function () { scrollToEl($('#wSadhana'), motionOff() ? false : true); }, 90);
     } else if (id && byId[id]) {
       enterDetail(byId[id]);
       setNavActive('home');
@@ -2320,6 +2440,229 @@
   function initTheme() {
     var btn = $('#themeToggle');
     if (btn) btn.addEventListener('click', function () { chooseTheme(theme === 'daylight' ? 'midnight' : 'daylight'); });
+  }
+
+  /* ---------------------------------------------------------------- library assistant
+     The chat drawer. Answers come from assets/assistant.js (window.TirthaAssistant),
+     a deterministic retriever that reads the bundled data on the device: no network,
+     no AI model, no key. It only repeats what the library itself records. */
+  var AS_TABS = ['overview', 'books', 'stotras', 'benefits', 'practice', 'original'];
+  var asOpen = false, asReturnFocus = null, asHistory = [];
+
+  function asEngine() { return window.TirthaAssistant || null; }
+  function asCtx() {
+    return {
+      t: t,
+      lang: lang,
+      entries: entries.map(function (e) { return locEntry(e); }),
+      more: more,
+      records: A_REC,
+      collections: A_COLS,
+      evidence: A_EV,
+      practice: A_PR,
+      cacheKey: 'v1|' + lang + '|' + (DATA.updated || '')
+    };
+  }
+  function asFallback(q) {
+    return {
+      kind: 'fallback', glyph: 'ॐ', title: '', sub: '', lead: t('as.a.fallback', { q: q }), paras: [], bullets: [], links: [],
+      suggestions: [], badges: [], note: '', warn: ''
+    };
+  }
+  function asHelloHTML() {
+    return '<div class="as-msg as-msg-bot as-msg-intro">' +
+      '<div class="as-avatar" aria-hidden="true">ॐ</div>' +
+      '<div class="as-body">' +
+        '<div class="as-who">' + esc(t('as.bot')) + '</div>' +
+        '<div class="as-bubble"><p class="as-lead">' + esc(t('as.hello', { n: A_REC.length })) + '</p></div>' +
+      '</div></div>';
+  }
+  function asUserHTML(q) {
+    return '<div class="as-msg as-msg-user">' +
+      '<div class="as-body">' +
+        '<div class="as-who">' + esc(t('as.you')) + '</div>' +
+        '<div class="as-bubble"><p>' + esc(q) + '</p></div>' +
+      '</div></div>';
+  }
+  function asTone(tone) { return /^[a-z]+$/.test(tone || '') ? ' tone-' + tone : ''; }
+  function asKind(kind) { return /^[a-z]+$/.test(kind || '') ? kind : 'study'; }
+  /* domain-like labels break after their first dot (tail kept whole) instead of mid-word */
+  function asLinkLabel(s) {
+    var v = String(s == null ? '' : s), k = v.indexOf('.');
+    if (k > 0 && k < v.length - 1 && !/\s/.test(v)) {
+      return esc(v.slice(0, k + 1)) + '<span class="as-link-dom">' + esc(v.slice(k + 1)) + '</span>';
+    }
+    return esc(v).replace(/\.(?=\S)/g, '.<wbr>');
+  }
+  function asLinkHTML(l) {
+    if (!l || !l.href) return '';
+    var ext = l.external || /^https?:\/\//i.test(l.href);
+    var meta = l.meta ? '<span class="as-link-meta">' + esc(l.meta) + '</span>' : '';
+    if (ext) {
+      return '<a class="as-link as-link-ext" href="' + esc(l.href) + '" target="_blank" rel="noopener noreferrer">' +
+        '<span class="as-link-label">' + asLinkLabel(l.label) + '</span>' + meta + ICON.ext + '</a>';
+    }
+    return '<a class="as-link as-link-' + asKind(l.kind) + '" href="' + esc(l.href) + '" data-as-link="1">' +
+      '<span class="as-link-label">' + asLinkLabel(l.label) + '</span>' + meta + '<span class="as-link-go" aria-hidden="true">' + ICON.arrow + '</span></a>';
+  }
+  function asAnswerHTML(ans) {
+    var kind = asKind(ans.kind), h = '<div class="as-msg as-msg-bot as-k-' + kind + '">';
+    h += '<div class="as-avatar" aria-hidden="true">' + esc(ans.glyph || 'ॐ') + '</div><div class="as-body">';
+    h += '<div class="as-who">' + esc(t('as.bot')) + '</div><div class="as-bubble">';
+    if (ans.title) h += '<h3 class="as-title">' + esc(ans.title) + '</h3>';
+    if (ans.sub) h += '<p class="as-sub">' + esc(ans.sub) + '</p>';
+    if (ans.lead) h += '<p class="as-lead">' + esc(ans.lead) + '</p>';
+    if (ans.paras && ans.paras.length) h += ans.paras.map(function (p) { return '<p class="as-p">' + esc(p) + '</p>'; }).join('');
+    if (ans.bullets && ans.bullets.length) {
+      h += '<ul class="as-points">' + ans.bullets.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>';
+    }
+    if (ans.badges && ans.badges.length) {
+      h += '<div class="as-badges">' + ans.badges.map(function (b) {
+        return '<div class="as-badge' + asTone(b.tone) + '">' +
+          (b.heading ? '<span class="as-badge-h">' + esc(b.heading) + '</span>' : '') +
+          '<b>' + esc(b.label || '') + '</b>' +
+          (b.note ? '<span class="as-badge-n">' + esc(b.note) + '</span>' : '') +
+        '</div>';
+      }).join('') + '</div>';
+    }
+    if (ans.warn) h += '<div class="as-warn"><span class="as-warn-ico" aria-hidden="true">!</span><p>' + esc(ans.warn) + '</p></div>';
+    if (ans.note) h += '<p class="as-note">' + esc(ans.note) + '</p>';
+    if (ans.links && ans.links.length) {
+      h += '<div class="as-links"><span class="as-links-h">' + esc(t('as.sources')) + '</span><div class="as-link-list">' +
+        ans.links.map(asLinkHTML).join('') + '</div></div>';
+    }
+    if (ans.searchQuery) {
+      h += '<div class="as-actions"><button class="as-action" type="button" data-as-search="' + esc(ans.searchQuery) + '">' +
+        ICON.search + '<span>' + esc(t('as.linkSearch')) + '</span></button></div>';
+    }
+    h += '</div></div></div>';
+    return h;
+  }
+  function renderAsChips(list) {
+    var el = $('#asChips');
+    if (!el) return;
+    var items = (list && list.length) ? list : [];
+    el.innerHTML = items.length
+      ? '<span class="as-chips-h">' + esc(t('as.tryAsking')) + '</span>' + items.map(function (s) {
+          return '<button class="as-chip" type="button" data-as-ask="' + esc(s) + '">' + esc(s) + '</button>';
+        }).join('')
+      : '';
+    el.hidden = !items.length;
+  }
+  /* bring the newest question to the top of the log so a long answer is read from its start */
+  function asScrollLog(el) {
+    var log = $('#asLog');
+    if (!log) return;
+    if (el && el.getBoundingClientRect) {
+      var d = el.getBoundingClientRect().top - log.getBoundingClientRect().top;
+      log.scrollTop = Math.max(0, log.scrollTop + d - 14);
+    } else {
+      log.scrollTop = log.scrollHeight;
+    }
+  }
+  function asResetLog() {
+    var log = $('#asLog'), eng = asEngine();
+    if (log) log.innerHTML = asHelloHTML();
+    asHistory = [];
+    renderAsChips(eng ? eng.suggestions(asCtx()) : []);
+  }
+  /* append one question + its answer to the log; record=false replays without re-recording */
+  function asPost(q, record) {
+    var log = $('#asLog'), eng = asEngine(), ans = null;
+    if (!log || !q) return null;
+    if (record !== false) asHistory.push(q);
+    log.insertAdjacentHTML('beforeend', asUserHTML(q));
+    var uEl = log.lastElementChild;
+    if (eng) { try { ans = eng.answer(q, asCtx()); } catch (e) { ans = null; } }
+    if (!ans || !ans.kind) ans = asFallback(q);
+    if (ans.kind === 'fallback' || ans.kind === 'search') ans.searchQuery = ans.searchQuery || q;
+    log.insertAdjacentHTML('beforeend', asAnswerHTML(ans));
+    renderAsChips(ans.suggestions);
+    asScrollLog(uEl);
+    return ans;
+  }
+  /* the public ask(): returns the answer object (also used by the test hooks) */
+  function askLibrary(q) {
+    q = String(q == null ? '' : q).replace(/\s+/g, ' ').trim();
+    if (!q) return null;
+    return asPost(q, true);
+  }
+  /* called from applyLang(): replay the visible conversation in the new language */
+  function renderAssistant() {
+    if (!$('#asLog')) return;
+    var prev = asHistory.slice(), i;
+    asResetLog();
+    for (i = 0; i < prev.length; i++) asPost(prev[i], false);
+  }
+  function openAssistant() {
+    var drawer = $('#asDrawer'), launcher = $('#asLauncher'), input = $('#asInput');
+    if (!drawer || asOpen || gateOpen()) return;
+    if (overlayOpen()) closeSearch(false);
+    if (langMenuOpen()) closeLangMenu();
+    closeMenu();
+    asOpen = true;
+    asReturnFocus = document.activeElement;
+    drawer.hidden = false;
+    document.body.classList.add('as-open');
+    if (launcher) launcher.setAttribute('aria-expanded', 'true');
+    if (input && input.focus) { try { input.focus({ preventScroll: true }); } catch (e) { try { input.focus(); } catch (e2) {} } }
+    asScrollLog();
+  }
+  function closeAssistant(refocus) {
+    var drawer = $('#asDrawer'), launcher = $('#asLauncher');
+    if (!drawer || !asOpen) return;
+    asOpen = false;
+    drawer.hidden = true;
+    document.body.classList.remove('as-open');
+    if (launcher) {
+      launcher.setAttribute('aria-expanded', 'false');
+      if (refocus !== false) {
+        var target = (asReturnFocus && document.contains(asReturnFocus)) ? asReturnFocus : launcher;
+        if (target && target.focus) { try { target.focus({ preventScroll: true }); } catch (e) { try { target.focus(); } catch (e2) {} } }
+      }
+    }
+    asReturnFocus = null;
+  }
+  function initAssistant() {
+    var drawer = $('#asDrawer'), launcher = $('#asLauncher'), log = $('#asLog'), chips = $('#asChips'), form = $('#asForm'), input = $('#asInput');
+    if (!drawer) return;
+    if (launcher) launcher.addEventListener('click', function () { if (asOpen) closeAssistant(true); else openAssistant(); });
+    var closeBtn = $('#asClose');
+    if (closeBtn) closeBtn.addEventListener('click', function () { closeAssistant(true); });
+    var clearBtn = $('#asClear');
+    if (clearBtn) clearBtn.addEventListener('click', function () {
+      asResetLog();
+      if (input) { input.value = ''; try { input.focus({ preventScroll: true }); } catch (e) {} }
+    });
+    var backdrop = $('.as-backdrop', drawer);
+    if (backdrop) backdrop.addEventListener('click', function () { closeAssistant(true); });
+    if (form && input) {
+      form.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var q = input.value.replace(/\s+/g, ' ').trim();
+        if (!q) { try { input.focus(); } catch (e) {} return; }
+        input.value = '';
+        askLibrary(q);
+        try { input.focus({ preventScroll: true }); } catch (e) {}
+      });
+    }
+    function onAsClick(ev) {
+      var tgt = ev.target;
+      if (!tgt || !tgt.closest) return;
+      var ask = tgt.closest('[data-as-ask]');
+      if (ask) { askLibrary(ask.getAttribute('data-as-ask')); return; }
+      if (!log || !log.contains(tgt)) return;
+      var srch = tgt.closest('[data-as-search]');
+      if (srch) { var q = srch.getAttribute('data-as-search') || ''; openSearch(q); return; } // openSearch closes the drawer
+      var a = tgt.closest('a[data-as-link]');
+      if (a) {
+        var href = a.getAttribute('href') || '';
+        closeAssistant(false);
+        if (location.hash === href) { ev.preventDefault(); route(); }
+      }
+    }
+    if (chips) chips.addEventListener('click', onAsClick);
+    if (log) log.addEventListener('click', onAsClick);
   }
 
   /* ---------------------------------------------------------------- language UI */
@@ -2437,6 +2780,7 @@
     $$('[data-i18n]').forEach(function (el) { el.innerHTML = t(el.getAttribute('data-i18n')); });
     $$('[data-i18n-ph]').forEach(function (el) { el.setAttribute('placeholder', t(el.getAttribute('data-i18n-ph'))); });
     $$('[data-i18n-aria]').forEach(function (el) { el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'))); });
+    $$('[data-i18n-title]').forEach(function (el) { el.setAttribute('title', t(el.getAttribute('data-i18n-title'))); });
     var md = $('meta[name="description"]');
     if (md) md.setAttribute('content', t('meta.description'));
 
@@ -2444,6 +2788,7 @@
     renderLangMenu();
     renderGate();
     applyTheme();
+    renderAssistant();
 
     // home
     renderLibraryLinks();
@@ -2649,13 +2994,14 @@
         if (overlayOpen()) closeSearch(false); else openSearch(state.query || '');
         return;
       }
-      if (ev.key === '/' && !typing && !overlayOpen() && !gateOpen()) {
+      if (ev.key === '/' && !typing && !overlayOpen() && !gateOpen() && !asOpen) {
         ev.preventDefault();
         openSearch(state.query || '');
         return;
       }
       if (ev.key === 'Escape') {
         if (overlayOpen()) closeSearch(true);
+        else if (asOpen) closeAssistant(true);
         else if (langMenuOpen()) closeLangMenu(true);
         else closeMenu();
       }
@@ -2816,6 +3162,29 @@
 
       var cp = tgt.closest('[data-copy-prompt], [data-copy-detail]');
       if (cp) { copyDetailPrompt(cp); return; }
+
+      // sādhana sheet: jump chips + copy-the-mantra button
+      var sadJump = tgt.closest('[data-sad-jump]');
+      if (sadJump) {
+        var sadTarget = document.getElementById(sadJump.getAttribute('data-sad-jump'));
+        if (sadTarget) scrollToEl(sadTarget, true);
+        return;
+      }
+      var cpMantra = tgt.closest('[data-copy-mantra]');
+      if (cpMantra) {
+        copyText(cpMantra.getAttribute('data-copy-mantra')).then(function (ok) {
+          if (!ok) return;
+          cpMantra.classList.remove('pop'); void cpMantra.offsetWidth; cpMantra.classList.add('pop');
+          showToast(t('worship.sadhanaCopied'));
+          var lbl = cpMantra.querySelector('span');
+          if (lbl) {
+            lbl.textContent = t('worship.sadhanaCopied');
+            clearTimeout(cpMantra._t);
+            cpMantra._t = setTimeout(function () { lbl.textContent = t('worship.sadhanaCopy'); }, 1800);
+          }
+        });
+        return;
+      }
     });
 
     // encyclopedia search + sort (the shell is re-rendered on route/lang changes, so delegate)
@@ -2946,12 +3315,18 @@
   initSearch();
   initLang();
   initTheme();
+  initAssistant();
   bind();
   applyTheme();
   applyLang();
   initCanvas();
   observeReveals(document);
   route();
+  // small console hook: TirthaKosha.ask('Who is Matangi?') answers the same way the drawer does
+  window.TirthaKosha = window.TirthaKosha || {};
+  window.TirthaKosha.ask = function (q) { return askLibrary(q); };
+  window.TirthaKosha.openAssistant = openAssistant;
+  window.TirthaKosha.closeAssistant = closeAssistant;
   // first visit: let visitors pick a language before they start reading
   if (!langChosen) setTimeout(openGate, motionOff() ? 0 : 600);
 })();

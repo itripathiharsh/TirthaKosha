@@ -5,8 +5,10 @@ website (plain HTML, CSS and JavaScript) built up from an earlier single-file
 study site into a premium learning library — a warm ivory **Daylight** theme by
 default (the original deep indigo/aubergine **Midnight** theme is one click
 away), real motion, credited artwork for each deity, English + हिन्दी, a
-595-record encyclopedia, and a clear, safety-first **How to worship** page for
-every entry.
+595-record encyclopedia, a clear, safety-first **How to worship** page for
+every entry (with a full, source-labelled study sheet of the Mātaṅgī sādhana),
+and a **Library assistant** that answers questions from the bundled data with
+no AI model.
 
 The site was renamed from *Devi Knowledge Portal* to **TirthaKosha**. Internal
 names are kept so nothing breaks: the Cloudflare Worker is still called
@@ -17,18 +19,19 @@ names are kept so nothing breaks: the Cloudflare Worker is still called
 
 | Path | Purpose |
 | --- | --- |
-| `index.html` | App shell: fixed glass header with search + **colour-theme toggle** + **language switcher**, an inline `<head>` script that applies the saved theme before first paint, hero with canvas + mandala, **interactive wheel**, **collections bento**, catalogue, ask band, detail view, guide view, **encyclopedia view**, **record view**, search overlay, **first-visit language gate**, toast. All static text carries `data-i18n` hooks |
+| `index.html` | App shell: fixed glass header with search + **colour-theme toggle** + **language switcher**, an inline `<head>` script that applies the saved theme before first paint, hero with canvas + mandala, **interactive wheel**, **collections bento**, catalogue, ask band, detail view, guide view, **encyclopedia view**, **record view**, search overlay, **first-visit language gate**, **Library assistant** launcher + drawer, toast. All static text carries `data-i18n` hooks |
 | `assets/styles.css` | Design system v2 — all colours come from tokens in `:root` (the **Midnight** dark indigo/aubergine palette with gold & rose accents), per-entry accent colours, motion keyframes, theme toggle, language switcher + gate, encyclopedia shelf + record styles, Devanagari typography for `html[lang="hi"]`, responsive + reduced-motion + print rules |
 | `assets/theme-daylight.css` | The **Daylight** theme — loaded after `styles.css` and active through `html[data-theme="daylight"]`. Overrides the `:root` tokens (ivory paper, deep brown ink, saffron + rose accents, soft raised cards) and the few component rules whose values cannot come from tokens |
-| `assets/data.js` | Curated study data (`window.DEVI_DATA`): 11 entries, 80 additional verified stotra links, research library (English source data — never translated in place) |
+| `assets/data.js` | Curated study data (`window.DEVI_DATA`): 11 entries, 80 additional verified stotra links, research library (English source data — never translated in place). The Mātaṅgī entry also carries the `sadhana` study sheet (see *How to worship*) |
 | `assets/atlas-data.js` | Generated encyclopedia data (`window.ATLAS_DATA`): 595 records in 13 collections — deities, texts, hymns, readings, glossary, books examined and source register, each with an evidence level and (where applicable) a practice-guidance level. Built file — edit the sources, then rebuild |
 | `tools/build-atlas-data.js` | Node script that turns the research Atlas extract into `assets/atlas-data.js` (see *Rebuilding the encyclopedia data*) |
 | `assets/art-data.js` | Generated artwork index (`window.TIRTHA_ART`): 78 deity entries, each with its local file, pixel size, Wikimedia Commons file page, artist and licence. Built file — write it with `tools/fetch-art.js` |
 | `assets/img/art/` | Local copies of the artwork (76 files, ≈ 25 MB of 720px-wide images) so the site itself needs no network access for pictures |
 | `tools/fetch-art.js` | Node script that looks up each figure's Wikipedia lead image, checks its Wikimedia Commons licence, downloads the thumbnail and writes `assets/art-data.js` |
 | `assets/i18n.js` | Interface string packs (`window.DEVI_I18N.strings.en` / `.hi`) and the `languages` list that drives the gate and the switcher |
-| `assets/i18n-hi-content.js` | Hindi study content (`DEVI_I18N.content.hi`): entry subtitle / intro / overview / benefits / practice / safety / note, the study guide, research-library descriptions |
-| `assets/app.js` | Hash router, i18n engine (`t()`, `tr()`, `locEntry()`, `applyLang()`), language gate + switcher, and all interactive components (wheel selector, search overlay, filters with sliding indicator, spotlight/tilt cards, animated tabs, reveals, count-up, particle canvas, study list, question generator, artwork helpers + credit lines, how-to-worship renderer and the Atlas record practice box) |
+| `assets/i18n-hi-content.js` | Hindi study content (`DEVI_I18N.content.hi`): entry subtitle / intro / overview / benefits / practice / safety / note, the Mātaṅgī sādhana sheet, the study guide, research-library descriptions |
+| `assets/assistant.js` | The Library assistant engine (`window.TirthaAssistant`): plain-JavaScript tokenizer, folding, intent detection and answer builder over the bundled data — no AI model, no network. Loaded before `assets/app.js` |
+| `assets/app.js` | Hash router, i18n engine (`t()`, `tr()`, `locEntry()`, `applyLang()`), language gate + switcher, and all interactive components (wheel selector, search overlay, filters with sliding indicator, spotlight/tilt cards, animated tabs, reveals, count-up, particle canvas, study list, question generator, artwork helpers + credit lines, how-to-worship renderer, Mātaṅgī sādhana sheet renderer, Library assistant drawer and the Atlas record practice box) |
 
 No dependencies, no build step. Open `index.html` in a browser, or host the
 folder on any static host.
@@ -150,6 +153,50 @@ warning in the library's own practice text is shown, not hidden.
    description, *Read text*), then two buttons that jump to the other tabs:
    *All N texts on this page* and *Books & Tantras (N)*.
 
+### Mātaṅgī sādhana study sheet
+
+Mātaṅgī's page also has a fifth panel, `#wSadhana`, between the steps and the
+measures column (also reachable at `#/matangi/sadhana`). It gathers the full
+"Matangi Devi Mantra Sadhana Meditation" post from
+`matangidevi.wordpress.com` (13 February 2023) into one study sheet, in the
+order the post gives it:
+
+1. **The prayog (practice)** — who may take it up, the post's one discipline
+   (steadiness), what the post does not say (no count, day or duration).
+2. **Material for the worship** — all 35 items the post lists, grouped as
+   offerings & food (12), substances, grains & water (12), puja requisites
+   (6) and yantras, rosary & murti (5); the post's own terms are kept with
+   short glosses.
+3. **Place to worship** — where to sit and how to prepare the spot.
+4. **Setting up the seat** — the nine steps from the bare platform to the last
+   preliminary rite before japa, plus the opening verse the post prints.
+5. **Viniyog** — the mantra's formal dedication as printed (romanised), with
+   its parts broken out into a table.
+6. **Mātaṅgī mantra** — the bīja-mantra in Devanagari and IAST with a copy
+   button and a note that bīja-mantras are normally received through dīkṣā.
+7. **Nyāsa (normalised)** — the two generalised placements the post gives —
+   kara-nyāsa (hands and fingers) and aṅga-nyāsa (the body) — in Devanagari
+   and IAST.
+8. **Dhyāna** — the four-line meditation verse in Devanagari and IAST, taken
+   from the proofread *Śrī Mātaṅgī Dhyānam* (verse 4) at Sanskrit Documents
+   and credited there, because the post's romanised copy runs words together.
+9. **What this sheet leaves out** — the ṣaṭkarma (harm/control) claims, the
+   vaśīkaraṇa nyāsa line, instant-result promises, product links and any claim
+   to authority.
+
+The sheet is headed by a source card linking the post and by a *How to read
+this sheet* lead, and closes with the library's verdict: a tradition-level web
+lead — uncited, sells yantras and rosaries, not to be followed as ritual
+instruction. The full Hindi version lives in `assets/i18n-hi-content.js`
+(`entries.matangi.sadhana`). The data shape is `entries[].sadhana = { source,
+sourceShort, sourceUrl, leadTitle, lead, tocTitle, blocks[], footer }`, where
+each block has `id`, `kind` (`text`, `chips`, `flow`, `viniyog`, `mantra`,
+`nyasa`, `dhyana`, `note`), `icon`, `title`, `sub` and its own content fields
+(`paras`/`points`, `groups`, `steps`/`verse`, `lines`/`rows`, `deva`/`iast`,
+`items`, optional `note`).
+The sheet is rendered only for entries that have a `sadhana` object; Kālī and
+the others keep the four-panel layout.
+
 The **record page** (`#/record/deity/kali`) carries a compact version: a
 practice-guidance box with an icon by tone (open / mixed / caution / closed),
 the badge and the library's line; then, for deities, *How a beginner can
@@ -157,6 +204,46 @@ approach this deity* — the same six titles as a numbered list with a note that
 no deity-specific procedure is recorded — and a gold **Open the how-to-worship
 page** link. Books, hymns and other non-deity records keep the compact box
 only.
+
+## Library assistant (no AI model)
+
+Every page has an **Ask the library** button (bottom right of the screen, above
+the back-to-top button). It opens a drawer on desktop and a bottom sheet on
+phones, in English or Hindi. Nothing is sent anywhere: there is no API call, no
+key and no cost, and answers are identical offline.
+
+- **How it answers:** `assets/assistant.js` is a plain-JavaScript engine, not a
+  language model. It folds the question and the data into one comparable form
+  (`Mātaṅgī` / `matangi` / `मातंगी` / `मातङ्गी` all become `matangi`), finds the
+  deity, text, term or book being asked about, and detects what is being asked:
+  *overview · how to worship · sādhana sheet · books & Tantras · stotras &
+  texts · benefits · safety / dīkṣā · encyclopedia record · plain search ·
+  greeting · help*. It then assembles the answer only from text the library
+  already contains, with links to the matching pages and up to four follow-up
+  chips.
+- **What answers carry where they apply:** the library's safety warning, the
+  evidence / practice-guidance badges on record answers, a note
+  saying what the library does or does not record, and links marked internal
+  (study page, sādhana sheet, practice tab, encyclopedia record…) or external
+  (source posts with `target="_blank"`).
+- **When nothing matches:** it says so plainly, offers the starter questions
+  and a button that opens the normal search overlay pre-filled with the query.
+- **Conversation:** answers replay in the active language when you switch
+  language, the **reset** button clears the conversation, `Esc` closes the
+  drawer and returns focus to the launcher. Each new question scrolls to the
+  top of its answer, so long answers are read from their start.
+- **One answer to "do we need an LLM?":** no. For a closed, curated library
+  like this, retrieval plus extractive answers is more accurate — it cannot
+  invent a mantra, a source or a practice line, runs for free and keeps every
+  question in the browser. An LLM would only add value for free-form
+  explanation or translation, and should sit behind a small server-side proxy
+  if it is ever added, so no key is shipped to the browser.
+- **Scripting hook:** `window.TirthaKosha.ask('Who is Matangi?')` posts a
+  question into the drawer and returns the answer object (used by tests).
+- **Accessibility:** the drawer is a `role="dialog"` labelled by its title,
+  question chips are real buttons, the log is a `role="log"`, focus moves to
+  the input on open, `/` is ignored while the assistant is open, and print
+  styles hide the launcher and drawer.
 
 ## Artwork (Wikimedia Commons, credited)
 
@@ -258,10 +345,18 @@ Both arguments are optional (defaults: `./atlas-extract` and
   *Mantramahodadhi* of Mahīdhara) are **not** in this repository and are not
   republished. The site carries a rights note, edition details and a
   chapter/taranga guide only — no page text, no translations.
-- **A commercial WordPress blog post** about Mātaṅgī is kept as a
+- **A commercial WordPress blog post** about Mātaṅgī
+  (`matangidevi.wordpress.com`, 13 February 2023) is kept as a
   `tradition-level-summary` **lead only** (marked *research only* / caution).
-  Its ritual instructions and claims (vashikaran-style framing, yantra/mala
-  sales) are not imported.
+  Its printed sādhana — prayog, materials, place, order, viniyog, mantra,
+  nyāsa and dhyāna — is presented on Mātaṅgī's page as a study sheet under a
+  visible *web lead, uncited, not ritual instruction* label. What it leaves
+  out: the ṣaṭkarma (harm/control) claims, the vaśīkaraṇa nyāsa line,
+  instant-result promises, all yantra/rosary product links and any claim to
+  authority. The dhyāna verse is taken from the proofread *Śrī Mātaṅgī
+  Dhyānam* (verse 4) at Sanskrit Documents instead of the post's garbled
+  transliteration. Bīja-mantra and nyāsa are flagged as normally received
+  through dīkṣā.
 - Evidence and practice codes come from the Atlas verification ledger; the
   build script fails if a record references an unknown code.
 
