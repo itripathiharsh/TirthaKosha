@@ -9,15 +9,20 @@ and expands its study data.
 
 | Path | Purpose |
 | --- | --- |
-| `index.html` | App shell: fixed glass header with search + **language switcher**, hero with canvas + mandala, **interactive wheel**, catalogue, ask band, detail view, guide view, search overlay, **first-visit language gate**, toast. All static text carries `data-i18n` hooks |
-| `assets/styles.css` | Design system v2 — deep indigo/aubergine palette with gold & rose accents, per-entry accent colours, motion keyframes, language switcher + gate, Devanagari typography for `html[lang="hi"]`, responsive + reduced-motion + print rules |
+| `index.html` | App shell: fixed glass header with search + **language switcher**, hero with canvas + mandala, **interactive wheel**, **collections bento**, catalogue, ask band, detail view, guide view, **encyclopedia view**, **record view**, search overlay, **first-visit language gate**, toast. All static text carries `data-i18n` hooks |
+| `assets/styles.css` | Design system v2 — deep indigo/aubergine palette with gold & rose accents, per-entry accent colours, motion keyframes, language switcher + gate, encyclopedia shelf + record styles, Devanagari typography for `html[lang="hi"]`, responsive + reduced-motion + print rules |
 | `assets/data.js` | Curated study data (`window.DEVI_DATA`): 11 entries, 80 additional verified stotra links, research library (English source data — never translated in place) |
+| `assets/atlas-data.js` | Generated encyclopedia data (`window.ATLAS_DATA`): 595 records in 13 collections — deities, texts, hymns, readings, glossary, books examined and source register, each with an evidence level and (where applicable) a practice-guidance level. Built file — edit the sources, then rebuild |
+| `tools/build-atlas-data.js` | Node script that turns the research Atlas extract into `assets/atlas-data.js` (see *Rebuilding the encyclopedia data*) |
 | `assets/i18n.js` | Interface string packs (`window.DEVI_I18N.strings.en` / `.hi`) and the `languages` list that drives the gate and the switcher |
 | `assets/i18n-hi-content.js` | Hindi study content (`DEVI_I18N.content.hi`): entry subtitle / intro / overview / benefits / practice / safety / note, the study guide, research-library descriptions |
 | `assets/app.js` | Hash router, i18n engine (`t()`, `tr()`, `locEntry()`, `applyLang()`), language gate + switcher, and all interactive components (wheel selector, search overlay, filters with sliding indicator, spotlight/tilt cards, animated tabs, reveals, count-up, particle canvas, study list, question generator) |
 
 No dependencies, no build step. Open `index.html` in a browser, or host the
 folder on any static host.
+
+Source repository: <https://github.com/itripathiharsh/TirthaKosha> (the contents
+of this folder are the repository root).
 
 ## Publish
 
@@ -85,12 +90,87 @@ names as the original site.
 - Scroll-progress bar, cursor light, reveal-on-scroll, glass header on scroll,
   back-to-top button, animated mobile menu, toast notifications, bookmark pop
   animation, **My study list** saved in the browser (`localStorage` key
-  `dkp-saved-v1`), deep-linkable URLs, focus-visible states, keyboard support,
+  `dkp-saved-v1`; saved encyclopedia records use `dkp-saved-atlas-v1`),
+  deep-linkable URLs (`#/encyclopedia/mahavidyas`, `#/record/deity/kali`),
+  focus-visible states, keyboard support,
   `prefers-reduced-motion` fallback and print styles.
 
 **Study guide** (`#/guide`): where to start, the ten Mahāvidyās at a glance
 table, how to read source labels, claims vs evidence, beginner safety, research
 library — with an on-page table of contents.
+
+## Encyclopedia (595 records, 13 collections)
+
+The research Atlas supplied for this portal is merged into the site as a
+source-labelled reference shelf that sits alongside the 11 curated study
+entries.
+
+- **Home → collections bento:** 13 tiles (Mahāvidyās 19, Deities & forms 39,
+  Śiva 34, Viṣṇu & Kṛṣṇa 24, Gaṇapati 33, Devas 42, Sacred rosters 206,
+  Scriptures 56, Hymns 24, Readings 9, Glossary 40, Books examined 2, Source
+  register 64) and a fifth hero statistic. Each tile opens
+  `#/encyclopedia/<collection>`.
+- **Encyclopedia shelf** (`#/encyclopedia`): search box (diacritic-insensitive,
+  so `matangi` finds *Mātaṅgī*), sort (curated order / A–Z / by group), kind
+  filter (deity, text, hymn, reading, glossary, source, book guide),
+  horizontally scrolling collection chips, a **Saved** toggle and a
+  *Load more* button (48 records per page). Filters update the URL with
+  `replaceState`, so the back button is not flooded.
+- **Every record card** shows its kind, Devanāgarī name where the record has
+  one, a one-line subtitle, and up to two badges — **evidence level**
+  (verified · scholarly · lead · limited · tradition) and **practice guidance**
+  (open · mixed · caution · closed). Records that have no practice guidance in
+  the source data (most hymns, glossary terms and sources, several texts) show
+  no practice badge rather than an invented one.
+- **Record page** (`#/record/<kind>/<id>`): hero with accent plate, the
+  original-language line, evidence + practice explanations, about /
+  traditional associations, edition details and a chapter guide for the two
+  examined books, practice & safety callout, evidence & source, related
+  records (linked deities, child forms, hymns addressed to the deity),
+  curated study-page link where the topic has one (Kālī, Tārā…), and a
+  ready-to-copy study question. Marks from the scanned books are shown
+  honestly: the Śrimali *Mātaṅgī–Kamalā* guide lists all 18 chapters with page
+  numbers; the *Mantramahodadhi* guide marks tarangas 1–10 as *in the scanned
+  copy* and 11–25 as *not in this scan*.
+- **Search overlay:** results now list curated study entries first, then an
+  *Encyclopedia* section (up to 24 matches) with a *more matches* footer that
+  opens the encyclopedia pre-filtered to the query. With an empty query the
+  overlay still lists only the 11 curated entries.
+- **Saving:** cards and record pages have a bookmark button that saves into
+  `dkp-saved-atlas-v1` (separate from the curated `dkp-saved-v1`). The study
+  list (`#/saved`) counts both and links to `#/encyclopedia/saved`.
+- **Languages:** the encyclopedia *interface* (headings, buttons, badges,
+  collection names, kind labels, notes) and the Atlas evidence/practice labels
+  are translated into Hindi. The record text itself (introductions,
+  associations, source notes, chapter titles) stays in English, and a note on
+  the shelf says so when the interface is not English.
+
+### Rebuilding the encyclopedia data
+
+`assets/atlas-data.js` is generated; do not edit it by hand. With the research
+Atlas extract (its `data.js`, `data/expansion.js`, `data/library.js`) in a
+folder, run from this directory:
+
+```
+node tools/build-atlas-data.js "<path to atlas-extract>" "assets/atlas-data.js"
+```
+
+Both arguments are optional (defaults: `./atlas-extract` and
+`../assets/atlas-data.js`; the environment variables `ATLAS_SRC` and
+`ATLAS_OUT` override them too).
+
+### Source handling
+
+- **Two private book scans** (Śrimali, *Śrī Mātaṅgī–Kamalā* companion volume;
+  *Mantramahodadhi* of Mahīdhara) are **not** in this repository and are not
+  republished. The site carries a rights note, edition details and a
+  chapter/taranga guide only — no page text, no translations.
+- **A commercial WordPress blog post** about Mātaṅgī is kept as a
+  `tradition-level-summary` **lead only** (marked *research only* / caution).
+  Its ritual instructions and claims (vashikaran-style framing, yantra/mala
+  sales) are not imported.
+- Evidence and practice codes come from the Atlas verification ledger; the
+  build script fails if a record references an unknown code.
 
 ## Languages (English + हिन्दी)
 
@@ -144,3 +224,9 @@ source of truth.
   sans / Nirmala UI offline.
 - All content remains a curated learning resource; it does not claim to
   contain every book or a complete translation of every Tantra.
+- Traditional claims are labelled as tradition, not as guarantees; advanced or
+  initiation-bound practices are flagged and are never presented as do-it-yourself
+  instructions. Primary texts, scholarship and tradition-level summaries are
+  kept distinct on every encyclopedia record.
+- Uploaded PDF scans and the Atlas extract stay out of the repository
+  (`.gitignore` excludes `*.pdf` and `uploads/`).

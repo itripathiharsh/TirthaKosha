@@ -40,6 +40,7 @@
 
       <nav class="main-nav" id="mainNav" aria-label="Primary" data-i18n-aria="nav.primaryAria">
         <a href="#/" data-nav="home"><span data-i18n="nav.library">Library</span></a>
+        <a href="#/encyclopedia" data-nav="encyclopedia"><span data-i18n="nav.encyclopedia">Encyclopedia</span></a>
         <a href="#/mahas" data-nav="mahas"><span data-i18n="nav.mahas">Ten Mahāvidyās</span></a>
         <a href="#/guide" data-nav="guide"><span data-i18n="nav.guide">Study guide</span></a>
         <a href="#/saved" data-nav="saved" class="nav-saved"><span data-i18n="nav.saved">Study list</span> <span class="nav-badge" id="savedNavCount" hidden>0</span></a>
@@ -92,6 +93,7 @@
                 <span data-i18n="hero.explore">Explore the wheel</span>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
               </a>
+              <a class="btn btn-lg btn-ghost" href="#/encyclopedia"><span data-i18n="hero.ency">Open the encyclopedia</span></a>
               <a class="btn btn-lg btn-ghost" href="#library" data-anchor="library" data-i18n="hero.browse">Browse the library</a>
             </div>
             <dl class="stats" id="heroStats" data-hero="5">
@@ -99,6 +101,7 @@
               <div><dd data-count-to="11" data-stat="entries">11</dd><dt data-i18n="stats.entries">Curated entries</dt></div>
               <div><dd data-count-to="24" data-stat="books">24</dd><dt data-i18n="stats.books">Books &amp; editions</dt></div>
               <div><dd data-count-to="98" data-stat="stotras">98</dd><dt data-i18n="stats.stotras">Stotra &amp; text links</dt></div>
+              <div><dd data-count-to="595" data-stat-atlas="records">595</dd><dt data-i18n="stats.records">Encyclopedia records</dt></div>
             </dl>
           </div>
 
@@ -115,6 +118,25 @@
           <span class="scroll-cue-text" data-i18n="hero.scroll">Scroll</span>
         </a>
       </div>
+
+      <!-- ENCYCLOPEDIA COLLECTIONS -->
+      <section class="collections-section" id="collections" aria-labelledby="collectionsHeading">
+        <div class="wrap">
+          <header class="section-head library-head" data-reveal>
+            <div>
+              <p class="kicker" data-i18n="col.kicker">The encyclopedia</p>
+              <h2 id="collectionsHeading" data-i18n="col.h2">Thirteen <em>collections</em>, one shelf</h2>
+            </div>
+            <a class="btn btn-gold col-all-btn" href="#/encyclopedia">
+              <span data-i18n="col.all">Open the full encyclopedia</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </header>
+          <p class="section-sub col-sub" data-reveal data-i18n="col.sub">Deities and forms, sacred rosters, scriptures, hymns, reading passages, a glossary, the source register and the books examined for this portal — every record with its evidence level and practice guidance.</p>
+          <div class="col-bento" id="colBento"></div>
+          <p class="col-note" id="colNote" hidden></p>
+        </div>
+      </section>
 
       <!-- WHEEL -->
       <section class="wheel-section" id="wheel" aria-labelledby="wheelHeading">
@@ -195,6 +217,8 @@
             <p class="result-count" id="resultCount" role="status" aria-live="polite"></p>
           </div>
 
+          <div class="saved-atlas-note" id="savedAtlasNote" hidden></div>
+
           <div class="grid" id="cards"></div>
 
           <div class="empty" id="empty" hidden>
@@ -242,6 +266,12 @@
         </div>
       </section>
     </section>
+
+    <!-- ================= ENCYCLOPEDIA ================= -->
+    <section id="view-ency" class="view" hidden></section>
+
+    <!-- ================= RECORD ================= -->
+    <section id="view-record" class="view" hidden></section>
 
     <!-- ================= DETAIL ================= -->
     <section id="view-detail" class="view" hidden></section>
@@ -303,6 +333,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="assets/data.js"></script>
+  <script src="assets/atlas-data.js"></script>
   <script src="assets/i18n.js"></script>
   <script src="assets/i18n-hi-content.js"></script>
   <script src="assets/app.js"></script>
