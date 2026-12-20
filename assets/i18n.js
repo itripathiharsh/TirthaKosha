@@ -1,4 +1,4 @@
-/* Devi Knowledge Portal — UI language packs (English + हिन्दी)
+/* TirthaKosha — UI language packs (English + हिन्दी)
    Add a language by registering another pack in DEVI_I18N.strings and (optionally)
    its study-content translation in DEVI_I18N.content. */
 (function () {
@@ -10,16 +10,16 @@
   ];
 
   I18N.strings.en = {
-    'meta.homeTitle': 'Devi Knowledge Portal — A bilingual Devi & Tantra learning library',
+    'meta.homeTitle': 'TirthaKosha — A bilingual Devi & Tantra learning library',
     'meta.description': 'A bilingual study portal for the ten Mahāvidyās, Devi texts, Tantras, stotras and Purāṇa sources — with English explanations, original-language links and safe beginner guidance.',
-    'meta.guideTitle': 'Study guide — Devi Knowledge Portal',
-    'meta.mahasTitle': 'Ten Mahāvidyās — Devi Knowledge Portal',
-    'meta.savedTitle': 'My study list — Devi Knowledge Portal',
-    'meta.stotrasTitle': 'Stotras — Devi Knowledge Portal',
-    'meta.detailTitle': '{name} — Devi Knowledge Portal',
+    'meta.guideTitle': 'Study guide — TirthaKosha',
+    'meta.mahasTitle': 'Ten Mahāvidyās — TirthaKosha',
+    'meta.savedTitle': 'My study list — TirthaKosha',
+    'meta.stotrasTitle': 'Stotras — TirthaKosha',
+    'meta.detailTitle': '{name} — TirthaKosha',
 
     'brand.sub': 'A bilingual Devi & Tantra library',
-    'brand.homeAria': 'Devi Knowledge Portal — home',
+    'brand.homeAria': 'TirthaKosha — home',
 
     'nav.library': 'Library',
     'nav.mahas': 'Ten Mahāvidyās',
@@ -189,6 +189,46 @@
     'link.openText': 'Open text',
     'link.sourceDefault': 'Source',
 
+    /* artwork credits + the "How to worship" tab */
+    'image.alt': 'Artwork of {name}',
+    'image.credit': 'Artwork: {artist} · {license}',
+    'image.commons': 'Wikimedia Commons',
+
+    'worship.ownLabel': 'The library’s own words for {name}',
+    'worship.boundsTitle': 'Not without lineage guidance',
+    'worship.notesTitle': 'Worth knowing',
+    'worship.stepsTitle': 'A simple devotional routine for a beginner',
+    'worship.stepsSub': 'Six steps drawn from this library’s own beginner guidance. Nothing here needs initiation.',
+    'worship.s1t': 'Find a clean, quiet place',
+    'worship.s1d': 'Choose a clean, quiet corner where you can sit undisturbed for a few minutes.',
+    'worship.s2t': 'Sit comfortably',
+    'worship.s2d': 'Sit steadily with a straight back, and take a few slow breaths before you begin.',
+    'worship.s3t': 'Offer a flower or water',
+    'worship.s3d': 'Where it is customary, offer a flower or a little water with a simple, sincere intention.',
+    'worship.s4t': 'Recite a hymn you can pronounce',
+    'worship.s4d': 'Read or chant a publicly available hymn slowly. It is fine to read a transliteration or translation first.',
+    'worship.s5t': 'Reflect on its meaning',
+    'worship.s5d': 'Pause on a line that stays with you and think about what it says in ordinary life.',
+    'worship.s6t': 'Close with a personal prayer',
+    'worship.s6d': 'Finish quietly with a prayer of your own and sit for a moment before you get up.',
+    'worship.stepsSrc': 'Steps summarised from the library’s beginner guidance for each study page.',
+    'worship.measuresTitle': 'Measures for a beginner',
+    'worship.measuresSub': 'What a first devotional session involves — and what it does not',
+    'worship.m1t': 'Where',
+    'worship.m1d': 'A clean, quiet place where you can sit undisturbed.',
+    'worship.m2t': 'How long',
+    'worship.m2d': 'As long as you are comfortable; no fixed duration is recorded.',
+    'worship.m3t': 'What is enough',
+    'worship.m3d': 'A flower or water where customary, and a publicly available hymn with its meaning.',
+    'worship.m4t': 'What not to do',
+    'worship.m4d': 'Do not improvise bīja-mantras, nyāsa, yantra-prayoga or homa from a web page.',
+    'worship.m5t': 'What this library records',
+    'worship.record': 'Open the encyclopedia record',
+    'worship.readTitle': 'Where to read more',
+    'worship.readSub': 'Public stotras and texts named on this page',
+    'worship.allTexts': 'All {n} texts on this page',
+    'worship.allBooks': 'Books &amp; Tantras ({n})',
+
     'pager.prev': '← Previous',
     'pager.next': 'Next →',
     'prompt.kicker': 'Study question',
@@ -218,9 +258,9 @@
     'guide.linkOpen': 'Open',
 
     /* encyclopedia + record views */
-    'meta.encyTitle': 'Encyclopedia — Devi Knowledge Portal',
-    'meta.collectionTitle': '{name} — Encyclopedia — Devi Knowledge Portal',
-    'meta.recordTitle': '{name} — Encyclopedia — Devi Knowledge Portal',
+    'meta.encyTitle': 'Encyclopedia — TirthaKosha',
+    'meta.collectionTitle': '{name} — Encyclopedia — TirthaKosha',
+    'meta.recordTitle': '{name} — Encyclopedia — TirthaKosha',
     'nav.encyclopedia': 'Encyclopedia',
     'hero.ency': 'Open the encyclopedia',
     'stats.records': 'Encyclopedia records',
@@ -329,20 +369,24 @@
     'record.promptCopy': 'Copy question',
     'record.promptAria': 'Study question about {name}',
     'record.noPractice': 'No practice guidance is recorded for this entry; treat it as reading material only.',
+    'record.noPracticeBadge': 'No practice guidance recorded',
+    'record.patternTitle': 'How a beginner can approach this deity',
+    'record.patternNote': 'A general devotional pattern; no deity-specific procedure is recorded in this release.',
+    'record.openWorship': 'Open the how-to-worship page',
     'record.safetyText': 'Traditional claims on this page are reported as claims, not verified outcomes. Advanced practices — bīja-mantra initiation, nyāsa, yantra-prayoga, homa and other lineage-specific procedures — should be learned only from a qualified teacher in the relevant tradition.'
   };
 
   I18N.strings.hi = {
-    'meta.homeTitle': 'देवी नॉलेज पोर्टल — देवी एवं तंत्र की द्विभाषी अध्ययन लाइब्रेरी',
+    'meta.homeTitle': 'तीर्थकोश — देवी एवं तंत्र की द्विभाषी अध्ययन लाइब्रेरी',
     'meta.description': 'दस महाविद्याओं, देवी ग्रंथों, तंत्रों, स्तोत्रों और पुराण-स्रोतों के लिए द्विभाषी अध्ययन पोर्टल — सरल भाषा में व्याख्या, मूल भाषा के स्रोत लिंक और नए पाठकों के लिए सुरक्षित मार्गदर्शन।',
-    'meta.guideTitle': 'अध्ययन मार्गदर्शिका — देवी नॉलेज पोर्टल',
-    'meta.mahasTitle': 'दस महाविद्याएँ — देवी नॉलेज पोर्टल',
-    'meta.savedTitle': 'मेरी अध्ययन सूची — देवी नॉलेज पोर्टल',
-    'meta.stotrasTitle': 'स्तोत्र — देवी नॉलेज पोर्टल',
-    'meta.detailTitle': '{name} — देवी नॉलेज पोर्टल',
+    'meta.guideTitle': 'अध्ययन मार्गदर्शिका — तीर्थकोश',
+    'meta.mahasTitle': 'दस महाविद्याएँ — तीर्थकोश',
+    'meta.savedTitle': 'मेरी अध्ययन सूची — तीर्थकोश',
+    'meta.stotrasTitle': 'स्तोत्र — तीर्थकोश',
+    'meta.detailTitle': '{name} — तीर्थकोश',
 
     'brand.sub': 'देवी एवं तंत्र की द्विभाषी लाइब्रेरी',
-    'brand.homeAria': 'देवी नॉलेज पोर्टल — मुखपृष्ठ',
+    'brand.homeAria': 'तीर्थकोश — मुखपृष्ठ',
 
     'nav.library': 'लाइब्रेरी',
     'nav.mahas': 'दस महाविद्याएँ',
@@ -512,6 +556,46 @@
     'link.openText': 'पाठ खोलिए',
     'link.sourceDefault': 'स्रोत',
 
+    /* चित्र-श्रेय + “उपासना कैसे करें” खंड */
+    'image.alt': '{name} का चित्र',
+    'image.credit': 'चित्र: {artist} · {license}',
+    'image.commons': 'विकिमीडिया कॉमन्स',
+
+    'worship.ownLabel': '{name} के लिए इस पुस्तकालय के अपने शब्द',
+    'worship.boundsTitle': 'गुरु-परंपरा के बिना नहीं',
+    'worship.notesTitle': 'जानने योग्य बातें',
+    'worship.stepsTitle': 'नए पाठक के लिए सरल भक्ति-क्रम',
+    'worship.stepsSub': 'इस पुस्तकालय के अपने शुरुआती मार्गदर्शन से लिए गए छह चरण। इनमें किसी के लिए दीक्षा आवश्यक नहीं।',
+    'worship.s1t': 'साफ़, शांत स्थान चुनिए',
+    'worship.s1d': 'एक साफ़-सुथरा, शांत कोना चुनिए जहाँ आप कुछ मिनट बिना टोक के बैठ सकें।',
+    'worship.s2t': 'आराम से बैठिए',
+    'worship.s2d': 'पीठ सीधी रखकर स्थिर बैठिए और शुरू करने से पहले कुछ धीमी साँसें लीजिए।',
+    'worship.s3t': 'फूल या जल अर्पित कीजिए',
+    'worship.s3d': 'जहाँ यह प्रथा हो, वहाँ सरल, सच्चे भाव से फूल या थोड़ा जल अर्पित कीजिए।',
+    'worship.s4t': 'सहज उच्चारण वाला स्तोत्र पढ़िए',
+    'worship.s4d': 'कोई सार्वजनिक रूप से उपलब्ध स्तोत्र धीरे-धीरे पढ़िए या गाइए। पहले लिप्यंतरण या अनुवाद पढ़ना भी ठीक है।',
+    'worship.s5t': 'उसके अर्थ पर विचार कीजिए',
+    'worship.s5d': 'जो पंक्ति मन में रह जाए उस पर ठहरिए और सोचिए कि वह रोज़मर्रा के जीवन में क्या कहती है।',
+    'worship.s6t': 'अपनी प्रार्थना से समाप्त कीजिए',
+    'worship.s6d': 'अपनी ओर से एक छोटी प्रार्थना के साथ शांति से समाप्त कीजिए और उठने से पहले कुछ पल बैठे रहिए।',
+    'worship.stepsSrc': 'ये चरण हर अध्ययन पृष्ठ के लिए पुस्तकालय के शुरुआती मार्गदर्शन से संक्षेप में दिए गए हैं।',
+    'worship.measuresTitle': 'शुरुआत के लिए ज़रूरी बातें',
+    'worship.measuresSub': 'पहली भक्ति-बैठक में क्या शामिल है — और क्या नहीं',
+    'worship.m1t': 'कहाँ',
+    'worship.m1d': 'एक साफ़, शांत स्थान जहाँ आप बिना टोक के बैठ सकें।',
+    'worship.m2t': 'कितनी देर',
+    'worship.m2d': 'जब तक आप सहज हों; कोई निश्चित अवधि दर्ज नहीं है।',
+    'worship.m3t': 'कितना पर्याप्त है',
+    'worship.m3d': 'जहाँ प्रथा हो वहाँ फूल या जल, और अर्थ सहित कोई सार्वजनिक रूप से उपलब्ध स्तोत्र।',
+    'worship.m4t': 'क्या नहीं करना चाहिए',
+    'worship.m4d': 'किसी वेब पेज से देखकर बीज-मंत्र, न्यास, यंत्र-प्रयोग या हवन स्वयं न रचिए।',
+    'worship.m5t': 'यह पुस्तकालय क्या दर्ज करता है',
+    'worship.record': 'विश्वकोश प्रविष्टि खोलिए',
+    'worship.readTitle': 'और कहाँ पढ़ें',
+    'worship.readSub': 'इस पृष्ठ पर नामित सार्वजनिक स्तोत्र और ग्रंथ',
+    'worship.allTexts': 'इस पृष्ठ के सभी {n} पाठ',
+    'worship.allBooks': 'पुस्तकें व तंत्र ({n})',
+
     'pager.prev': '← पिछला',
     'pager.next': 'अगला →',
     'prompt.kicker': 'अध्ययन प्रश्न',
@@ -541,9 +625,9 @@
     'guide.linkOpen': 'खोलिए',
 
     /* encyclopedia + record views */
-    'meta.encyTitle': 'विश्वकोश — देवी नॉलेज पोर्टल',
-    'meta.collectionTitle': '{name} — विश्वकोश — देवी नॉलेज पोर्टल',
-    'meta.recordTitle': '{name} — विश्वकोश — देवी नॉलेज पोर्टल',
+    'meta.encyTitle': 'विश्वकोश — तीर्थकोश',
+    'meta.collectionTitle': '{name} — विश्वकोश — तीर्थकोश',
+    'meta.recordTitle': '{name} — विश्वकोश — तीर्थकोश',
     'nav.encyclopedia': 'विश्वकोश',
     'hero.ency': 'विश्वकोश खोलिए',
     'stats.records': 'विश्वकोश प्रविष्टियाँ',
@@ -652,6 +736,10 @@
     'record.promptCopy': 'प्रश्न कॉपी करें',
     'record.promptAria': '{name} पर अध्ययन-प्रश्न',
     'record.noPractice': 'इस प्रविष्टि के लिए कोई साधना-मार्गदर्शन दर्ज नहीं है; इसे केवल पठन-सामग्री मानिए।',
+    'record.noPracticeBadge': 'कोई साधना-मार्गदर्शन दर्ज नहीं',
+    'record.patternTitle': 'नया पाठक इस देवी के पास कैसे पहुँच सकता है',
+    'record.patternNote': 'यह एक सामान्य भक्ति-क्रम है; इस संस्करण में देवी-विशेष कोई विधि दर्ज नहीं है।',
+    'record.openWorship': 'उपासना कैसे करें — पृष्ठ खोलिए',
     'record.safetyText': 'इस पृष्ठ पर दिए पारंपरिक दावे दावे ही हैं, सिद्ध परिणाम नहीं। उन्नत साधनाएँ — बीज-मंत्र दीक्षा, न्यास, यंत्र-प्रयोग, हवन और अन्य परंपरा-विशेष विधियाँ — केवल संबंधित परंपरा के योग्य गुरु से ही सीखनी चाहिए।'
   };
 })();

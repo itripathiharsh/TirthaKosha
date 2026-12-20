@@ -1,4 +1,4 @@
-/* Devi Knowledge Portal — हिन्दी study content
+/* TirthaKosha — हिन्दी study content
    Hindi rendering of the curated study text (entries, guide, research library).
    Book titles, stotra titles, URLs and Devanāgarī names stay as in the source data. */
 (function () {
