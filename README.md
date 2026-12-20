@@ -2,22 +2,24 @@
 
 **TirthaKosha** (तीर्थकोश, "a treasury of sacred fords") is a static, no-build
 website (plain HTML, CSS and JavaScript) built up from an earlier single-file
-study site into a premium learning library — deep indigo/aubergine design, real
-motion, credited artwork for each deity, English + हिन्दी, a 595-record
-encyclopedia, and a clear, safety-first **How to worship** page for every
-entry.
+study site into a premium learning library — a warm ivory **Daylight** theme by
+default (the original deep indigo/aubergine **Midnight** theme is one click
+away), real motion, credited artwork for each deity, English + हिन्दी, a
+595-record encyclopedia, and a clear, safety-first **How to worship** page for
+every entry.
 
 The site was renamed from *Devi Knowledge Portal* to **TirthaKosha**. Internal
 names are kept so nothing breaks: the Cloudflare Worker is still called
 `devi-knowledge-portal` and browser storage keys still start with `dkp-`
-(`dkp-lang-v1`, `dkp-saved-v1`, `dkp-saved-atlas-v1`).
+(`dkp-lang-v1`, `dkp-saved-v1`, `dkp-saved-atlas-v1`, `dkp-theme-v1`).
 
 ## Files
 
 | Path | Purpose |
 | --- | --- |
-| `index.html` | App shell: fixed glass header with search + **language switcher**, hero with canvas + mandala, **interactive wheel**, **collections bento**, catalogue, ask band, detail view, guide view, **encyclopedia view**, **record view**, search overlay, **first-visit language gate**, toast. All static text carries `data-i18n` hooks |
-| `assets/styles.css` | Design system v2 — deep indigo/aubergine palette with gold & rose accents, per-entry accent colours, motion keyframes, language switcher + gate, encyclopedia shelf + record styles, Devanagari typography for `html[lang="hi"]`, responsive + reduced-motion + print rules |
+| `index.html` | App shell: fixed glass header with search + **colour-theme toggle** + **language switcher**, an inline `<head>` script that applies the saved theme before first paint, hero with canvas + mandala, **interactive wheel**, **collections bento**, catalogue, ask band, detail view, guide view, **encyclopedia view**, **record view**, search overlay, **first-visit language gate**, toast. All static text carries `data-i18n` hooks |
+| `assets/styles.css` | Design system v2 — all colours come from tokens in `:root` (the **Midnight** dark indigo/aubergine palette with gold & rose accents), per-entry accent colours, motion keyframes, theme toggle, language switcher + gate, encyclopedia shelf + record styles, Devanagari typography for `html[lang="hi"]`, responsive + reduced-motion + print rules |
+| `assets/theme-daylight.css` | The **Daylight** theme — loaded after `styles.css` and active through `html[data-theme="daylight"]`. Overrides the `:root` tokens (ivory paper, deep brown ink, saffron + rose accents, soft raised cards) and the few component rules whose values cannot come from tokens |
 | `assets/data.js` | Curated study data (`window.DEVI_DATA`): 11 entries, 80 additional verified stotra links, research library (English source data — never translated in place) |
 | `assets/atlas-data.js` | Generated encyclopedia data (`window.ATLAS_DATA`): 595 records in 13 collections — deities, texts, hymns, readings, glossary, books examined and source register, each with an evidence level and (where applicable) a practice-guidance level. Built file — edit the sources, then rebuild |
 | `tools/build-atlas-data.js` | Node script that turns the research Atlas extract into `assets/atlas-data.js` (see *Rebuilding the encyclopedia data*) |
@@ -262,6 +264,35 @@ Both arguments are optional (defaults: `./atlas-extract` and
   sales) are not imported.
 - Evidence and practice codes come from the Atlas verification ledger; the
   build script fails if a record references an unknown code.
+
+## Colour themes (Daylight + Midnight)
+
+The site ships with two colour themes built from the same stylesheet:
+
+- **Daylight (default)** — warm ivory paper, deep brown ink, saffron-gold and
+  rose accents, soft raised cards and light glass bars. Meant to read like a
+  printed study edition.
+- **Midnight** — the original dark indigo/aubergine design with gold and rose
+  accents and glowing wheel, unchanged.
+
+How it works:
+
+- **Switching:** the sun / moon button in the header (next to the language
+  button) toggles the theme instantly and shows a short toast. Its
+  `aria-label` / `title` say what the click will do, in the active language.
+- **Remembered:** the choice is saved in `localStorage` under `dkp-theme-v1`
+  (`'daylight'` or `'midnight'`). With nothing saved — or an unknown value —
+  the site opens in Daylight. It does not follow the operating system's
+  `prefers-color-scheme`.
+- **No flash:** a tiny inline script in `<head>` sets
+  `<html data-theme="…">` from storage before the stylesheet paints.
+- **Tokens, not duplicates:** `assets/styles.css` defines every colour in
+  `:root` with the Midnight values; `assets/theme-daylight.css` only overrides
+  tokens under `html[data-theme="daylight"]` plus the handful of rules that
+  need a per-theme value. Hard-coded colours in components are the thing to
+  avoid — add a token instead.
+- `meta[name="theme-color"]` and `color-scheme` follow the active theme, and
+  printing always uses black text on white.
 
 ## Languages (English + हिन्दी)
 
