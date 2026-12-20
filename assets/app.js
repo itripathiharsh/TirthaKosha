@@ -12,6 +12,7 @@
   var SAVED_KEY = 'dkp-saved-v1';
   var SAVED_ATLAS_KEY = 'dkp-saved-atlas-v1';
   var LANG_KEY = 'dkp-lang-v1';
+  var THEME_KEY = 'dkp-theme-v1';
 
   /* ---------------------------------------------------------------- i18n core
      Language packs live in assets/i18n.js (interface strings) and
@@ -1340,7 +1341,7 @@
           (texts ? '<div class="w-texts">' + texts + '</div>' : '<p class="small">' + esc(t('emptyMsg.stotras')) + '</p>') +
           '<div class="w-next-actions">' +
             '<button class="btn" type="button" data-goto-tab="stotras">' + esc(t('worship.allTexts', { n: e.stotras.length + moreN })) + '</button>' +
-            '<button class="btn" type="button" data-goto-tab="books">' + esc(t('worship.allBooks', { n: e.books.length })) + '</button>' +
+            '<button class="btn" type="button" data-goto-tab="books">' + t('worship.allBooks', { n: e.books.length }) + '</button>' +
           '</div>' +
         '</div>' +
       '</div>' +
@@ -2286,6 +2287,41 @@
     selectTab(tab, true);
   }
 
+  /* ---------------------------------------------------------------- colour theme
+     "daylight" (default: ivory paper, deep ink) and "midnight" (the original dark
+     indigo). Colours live in assets/styles.css + assets/theme-daylight.css. */
+  var THEMES = ['daylight', 'midnight'];
+  function savedTheme() {
+    try { var v = localStorage.getItem(THEME_KEY); return THEMES.indexOf(v) !== -1 ? v : null; } catch (e) { return null; }
+  }
+  var theme = savedTheme() || 'daylight';
+
+  function applyTheme() {
+    var root = document.documentElement;
+    root.setAttribute('data-theme', theme);
+    root.style.colorScheme = theme === 'midnight' ? 'dark' : 'light';
+    var meta = $('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', theme === 'midnight' ? '#0a0812' : '#f4eee3');
+    var btn = $('#themeToggle');
+    if (btn) {
+      var label = t(theme === 'daylight' ? 'theme.toDark' : 'theme.toLight');
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('title', label);
+    }
+  }
+  function chooseTheme(next, opts) {
+    next = THEMES.indexOf(next) !== -1 ? next : 'daylight';
+    if (next === theme) { applyTheme(); return; }
+    theme = next;
+    try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
+    applyTheme();
+    if (!(opts && opts.silent)) showToast(t('theme.' + theme));
+  }
+  function initTheme() {
+    var btn = $('#themeToggle');
+    if (btn) btn.addEventListener('click', function () { chooseTheme(theme === 'daylight' ? 'midnight' : 'daylight'); });
+  }
+
   /* ---------------------------------------------------------------- language UI */
   var langBtn = null, langMenu = null, gate = null, gateShown = false;
 
@@ -2407,6 +2443,7 @@
     updateLangBtn();
     renderLangMenu();
     renderGate();
+    applyTheme();
 
     // home
     renderLibraryLinks();
@@ -2908,7 +2945,9 @@
   initWheel();
   initSearch();
   initLang();
+  initTheme();
   bind();
+  applyTheme();
   applyLang();
   initCanvas();
   observeReveals(document);

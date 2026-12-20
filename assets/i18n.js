@@ -33,6 +33,12 @@
     'lang.current': 'Language',
     'lang.changed': 'Language: {name}',
 
+    'theme.buttonAria': 'Switch colour theme',
+    'theme.toDark': 'Switch to the midnight theme',
+    'theme.toLight': 'Switch to the daylight theme',
+    'theme.daylight': 'Daylight theme on',
+    'theme.midnight': 'Midnight theme on',
+
     'gate.title': 'Choose your language',
     'gate.sub': 'You can switch any time from the header.',
     'gate.skip': 'Continue in English',
@@ -399,6 +405,12 @@
     'lang.menuAria': 'भाषा चुनें',
     'lang.current': 'भाषा',
     'lang.changed': 'भाषा: {name}',
+
+    'theme.buttonAria': 'रंग थीम बदलें',
+    'theme.toDark': 'मिडनाइट थीम चुनें',
+    'theme.toLight': 'डेलाइट थीम चुनें',
+    'theme.daylight': 'डेलाइट थीम चालू',
+    'theme.midnight': 'मिडनाइट थीम चालू',
 
     'gate.title': 'अपनी भाषा चुनें',
     'gate.sub': 'आप हेडर से कभी भी भाषा बदल सकते हैं।',
